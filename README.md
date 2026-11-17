@@ -366,7 +366,7 @@ Todas tem um `abrir.ps1` (aulas HTML) e cada aula traz no final o comando para a
 
 | Pasta | O que ensina | Comece por |
 |---|---|---|
-| `ux_design` | Conceitos e boas praticas de UX/design | `01_conceitos` |
+| `ux_design` | Conceitos, prototipagem de interfaces e roteiro de aula integrada UX + Web | `00_roteiro_aula_ux_web.html` |
 | `mobile_iot` | Apps PWA para IoT, servidor local, firmware ESP32 | `01_conceitos` |
 | `esp32` | ESP32 e ESP32-S3: diferencas, 13 exemplos, 4 projetos | `01_conceitos\06_escolhedor.html` |
 | `sistemas_embarcados` | Simulacoes em C, VHDL (simulado com GHDL), conceitos | `03_conceitos` |
@@ -377,6 +377,14 @@ Abrir o passo a passo da integracao:
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\integracao\abrir.ps1" 01_passo_a_passo_completo
 ```
+
+**Novas atividades:** abra `sistemas_embarcados\03_conceitos\07_monitor_temporizado.html` para estudar estados e temporizacao, e execute sua simulacao em C:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\executar.ps1" c sim_12_monitor_temporizado
+```
+
+Para praticar prototipagem e testes de usabilidade, abra `ux_design\02_na_pratica\05_prototipo_painel_sensor.html`. O painel usa dados ficticios e nao acessa sensores.
 
 Simular uma aula de VHDL:
 

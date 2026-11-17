@@ -1,0 +1,83 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipagem - Painel de sensor</title>
+<link rel="stylesheet" href="../estilo_ux.css">
+<style>
+.painel { padding: 1rem; border: 2px solid #5f3dc4; border-radius: .5rem; }
+.painel h3 { margin-top: 0; }
+.controles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.controles button { min-height: 44px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #b65c00; outline-offset: 3px; }
+.aviso { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Prototipagem de interfaces: painel de sensor</h1>
+<p>Um protótipo ajuda a experimentar um fluxo antes de construir o produto. Este exemplo é apenas uma simulação local: não lê um sensor, não se conecta à internet e não controla dispositivos.</p>
+
+<h2>1. Defina o problema</h2>
+<p><strong>Pessoa:</strong> alguém que acompanha a temperatura de uma estufa. <strong>Tarefa:</strong> descobrir se a leitura está normal e o que fazer quando ela não estiver disponível.</p>
+<p>Antes de escolher cores, desenhe no papel um título, o estado da leitura, a temperatura e uma orientação. Mostre o rascunho a outra pessoa e peça que encontre a informação principal.</p>
+
+<h2>2. Experimente os estados</h2>
+<p>Selecione um cenário. Os botões apenas trocam dados fictícios da tela; nenhum deles acessa hardware.</p>
+<div class="controles" aria-label="Cenários da simulação">
+  <button type="button" data-cenario="normal">Leitura normal</button>
+  <button type="button" data-cenario="alerta">Temperatura alta</button>
+  <button type="button" data-cenario="carregando">Carregando</button>
+  <button type="button" data-cenario="erro">Falha de leitura</button>
+  <button type="button" data-cenario="offline">Sem conexão</button>
+</div>
+<section class="painel" aria-labelledby="titulo-painel">
+  <h3 id="titulo-painel">Temperatura da estufa</h3>
+  <div id="resultado" role="status" aria-live="polite">
+    <p class="aviso">Estado: normal</p>
+    <p>Temperatura fictícia: 25 °C.</p>
+    <p>Esta é uma leitura de exemplo, não uma medição real.</p>
+  </div>
+</section>
+
+<h2>3. Teste com outra pessoa</h2>
+<ol>
+<li>Peça que encontre a temperatura e explique o que significa o estado apresentado, sem receber dicas.</li>
+<li>Alterne para falha e ausência de conexão. Pergunte se ela sabe o que fazer e se confundiu uma leitura fictícia ou antiga com uma leitura atual.</li>
+<li>Repita usando apenas Tab e Enter; experimente também em uma tela estreita. Anote uma dificuldade observada.</li>
+<li>Altere o rascunho ou o código e repita o teste. Registre a mudança e o motivo.</li>
+</ol>
+<div class="exercicio"><strong>Desafios</strong>
+<ol>
+<li>Desenhe uma versão em papel para umidade, incluindo estado normal, alerta, falha e ausência de conexão.</li>
+<li>Adicione ao protótipo um cenário de leitura indisponível e descreva o que a pessoa pode fazer.</li>
+<li>Compare o alerta com a <a href="../../sistemas_embarcados/03_conceitos/07_monitor_temporizado.html">simulação em C</a>. Como a interface deveria distinguir dados reais de dados fictícios?</li>
+</ol></div>
+<p class="navegacao"><a href="03_checklist_ux.html">&larr; Checklist de UX</a> | <a href="../03_exercicios/exercicios_ux.html">Exercícios de UX &rarr;</a></p>
+
+<script>
+const cenarios = {
+  normal: ["Estado: normal", "Temperatura fictícia: 25 °C.", "Esta é uma leitura de exemplo, não uma medição real."],
+  alerta: ["Estado: alerta", "Temperatura fictícia: 29 °C.", "Verifique a situação da estufa. Este cenário é fictício."],
+  carregando: ["Estado: carregando", "Aguardando uma leitura.", "Neste protótipo, escolha outro cenário para continuar."],
+  erro: ["Estado: falha de leitura", "Temperatura indisponível.", "Verifique o sensor e tente novamente no sistema real."],
+  offline: ["Estado: sem conexão", "Temperatura indisponível.", "Verifique a conexão antes de consultar uma nova leitura."]
+};
+
+document.querySelectorAll("[data-cenario]").forEach(function (botao) {
+  botao.addEventListener("click", function () {
+    const resultado = document.getElementById("resultado");
+    resultado.replaceChildren();
+    cenarios[botao.dataset.cenario].forEach(function (texto, indice) {
+      const paragrafo = document.createElement("p");
+      if (indice === 0) paragrafo.className = "aviso";
+      paragrafo.textContent = texto;
+      resultado.appendChild(paragrafo);
+    });
+  });
+});
+</script>
+</body>
+</html>
+<!-- Executar (PowerShell): powershell -ExecutionPolicy Bypass -File ".\ux_design\abrir.ps1" 05_prototipo_painel_sensor -->

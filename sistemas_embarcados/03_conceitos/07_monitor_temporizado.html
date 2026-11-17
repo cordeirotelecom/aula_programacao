@@ -1,0 +1,48 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 07 - Monitor temporizado em C</title>
+<link rel="stylesheet" href="../estilo_embarcados.css">
+</head>
+<body>
+<h1>Aula 07 - Monitor temporizado em C</h1>
+<p>Vamos simular a lógica de um monitor de temperatura: executar uma leitura periódica e indicar se a temperatura está normal ou em alerta, sem depender de uma placa.</p>
+
+<h2>Objetivo e estados</h2>
+<p>A cada 100 ms simulados, uma leitura abaixo de 28 °C produz <strong>NORMAL</strong>; uma leitura igual ou superior a 28 °C produz <strong>ALERTA</strong>. A próxima leitura pode mudar o estado novamente.</p>
+<p>O exemplo usa dados fixos: não acessa sensor, relógio real, GPIO nem interrupções. É um exercício de lógica, não um controlador para uso em equipamentos reais.</p>
+
+<h2>Tempo sem espera bloqueante</h2>
+<pre><code>uint32_t decorrido = agora - ultima_leitura;
+if (decorrido &gt;= PERIODO_MS) {
+    ultima_leitura = agora;
+    /* ler o sensor e atualizar o estado */
+}</code></pre>
+<p>Em um laço real, outras tarefas curtas podem executar enquanto o período ainda não terminou. O contador <code>uint32_t</code> retorna a zero após seu valor máximo; a subtração sem sinal continua válida ao atravessar essa volta, desde que o tempo transcorrido entre verificações seja inferior a uma volta completa do contador.</p>
+<div class="dica"><strong>Atrasos:</strong> esta simulação faz uma leitura quando o período já passou e reinicia a contagem naquele instante. Ela não recupera leituras perdidas; por exemplo, após um atraso de 275 ms, faz apenas uma leitura.</div>
+
+<h2>Execute e observe</h2>
+<pre><code>powershell -ExecutionPolicy Bypass -File ".\executar.ps1" c sim_12_monitor_temporizado</code></pre>
+<p>A primeira leitura ocorre depois da volta do contador: em 50 ms o tempo decorrido é 100 ms, e a temperatura fictícia de 29 °C gera ALERTA. Em 150 ms, 25 °C retorna a NORMAL. Em 425 ms, o atraso é de 275 ms.</p>
+
+<h2>Ao levar a lógica para uma placa</h2>
+<ol>
+<li>Consulte a documentação da placa e do sensor para obter tempo, unidade e limites de leitura; mantenha a lógica separada do acesso ao hardware.</li>
+<li>Trate desconexão, leitura inválida e condições de inicialização antes de agir sobre saídas. Defina uma resposta segura adequada ao projeto.</li>
+<li>Teste atrasos, valores no limite, volta do contador e falhas do sensor. Meça o comportamento real com instrumentos apropriados.</li>
+<li>Se dados forem compartilhados com interrupções ou tarefas, use o mecanismo de sincronização da plataforma: <code>volatile</code> sozinho não garante atomicidade nem proteção contra concorrência.</li>
+</ol>
+
+<div class="exercicio"><strong>Exercícios</strong>
+<ol>
+<li>Por que 28 °C produz ALERTA? Mude o limite e teste uma leitura igual ao novo limite.</li>
+<li>Acrescente um estado de erro para leitura inválida e apresente esse estado sem reutilizar uma leitura antiga como se fosse atual.</li>
+<li>Compare a política atual de atraso com uma política de período fixo: quais leituras são perdidas em cada caso?</li>
+</ol></div>
+<p class="navegacao"><a href="06_depuracao_e_boas_praticas.html">&larr; Anterior: Depuração</a> | <a href="../../ux_design/02_na_pratica/05_prototipo_painel_sensor.html">Próximo: Protótipo de painel</a></p>
+</body>
+</html>
+<!-- Executar (PowerShell): powershell -ExecutionPolicy Bypass -File ".\sistemas_embarcados\abrir.ps1" 07_monitor_temporizado -->

@@ -1,0 +1,115 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro de aula - UX e Web</title>
+<link rel="stylesheet" href="estilo_ux.css">
+<style>
+.abertura { font-size: 1.15rem; }
+.etapa { background: #fff; border: 1px solid #dee2e6; border-left: 5px solid #5f3dc4; border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.etapa h3 { margin: 0 0 6px; color: #5f3dc4; }
+.tempo { font-weight: bold; color: #343a40; }
+.links li { margin: 7px 0; }
+.nota { color: #495057; }
+@media (max-width: 600px) {
+  body { padding: 14px; }
+  .etapa { padding: 10px; }
+}
+</style>
+</head>
+<body>
+<h1>Roteiro de aula: UX + desenvolvimento Web</h1>
+<p class="abertura">Uma oficina prática para transformar uma necessidade de uma pessoa em uma página clara, acessível e responsiva.</p>
+
+<div class="dica">
+  <b>Desafio da aula:</b> criar uma página de inscrição para uma oficina de UX/Web. A pessoa deve entender rapidamente para quem é a oficina, o que vai aprender e como demonstrar interesse.
+</div>
+
+<h2>Resultados esperados</h2>
+<ul>
+  <li>Diferenciar UX (experiência e fluxo) de UI (interface e apresentação).</li>
+  <li>Definir um usuário, uma necessidade e uma tarefa antes de desenhar.</li>
+  <li>Esboçar e construir uma página usando HTML semântico e CSS responsivo.</li>
+  <li>Testar a página com outra pessoa e fazer pelo menos uma melhoria.</li>
+</ul>
+
+<h2>Roteiro base — 100 minutos</h2>
+<div class="etapa">
+  <h3><span class="tempo">0–10 min — Aquecimento</span></h3>
+  <p>Mostre duas páginas ou formulários conhecidos. Pergunte: “Qual deles ajuda você a concluir a tarefa com menos dúvida? O que na experiência e o que na interface faz diferença?”</p>
+  <p><b>Saída:</b> a turma identifica um problema de UX e um detalhe de UI.</p>
+</div>
+<div class="etapa">
+  <h3><span class="tempo">10–25 min — Entender a pessoa</span></h3>
+  <p>Em duplas, definam quem precisa se inscrever na oficina, o que essa pessoa quer saber e o que poderia impedi-la. Escrevam uma história: “Como [pessoa], quero [tarefa], para [benefício]”.</p>
+  <p><b>Saída:</b> uma necessidade e uma tarefa prioritária, sem começar pelas cores.</p>
+</div>
+<div class="etapa">
+  <h3><span class="tempo">25–40 min — Rascunhar a solução</span></h3>
+  <p>No papel, desenhem a ordem das informações: título e benefício, conteúdo da oficina, data/local e ação de inscrição. Marquem o que deve chamar atenção primeiro.</p>
+  <p><b>Saída:</b> um wireframe simples, feito antes do código.</p>
+</div>
+<div class="etapa">
+  <h3><span class="tempo">40–70 min — Construir para a Web</span></h3>
+  <p>Transformem o rascunho em uma página. Usem títulos e seções semânticas, CSS para hierarquia e espaçamento, e uma regra responsiva. Se houver tempo, adicionem uma interação simples com JavaScript.</p>
+  <p><b>Saída:</b> página que abre no navegador e comunica a ação principal.</p>
+</div>
+<div class="etapa">
+  <h3><span class="tempo">70–85 min — Teste rápido de usabilidade</span></h3>
+  <p>Troquem de dupla. Peçam à outra pessoa para encontrar o que aprenderá e localizar como se inscrever. Observem sem explicar nem apontar. Anotem uma hesitação ou dúvida real.</p>
+  <p><b>Saída:</b> uma observação baseada no uso, não apenas em opinião sobre aparência.</p>
+</div>
+<div class="etapa">
+  <h3><span class="tempo">85–100 min — Melhorar e compartilhar</span></h3>
+  <p>Façam pelo menos uma mudança com base no teste. Cada dupla apresenta a necessidade, a mudança realizada e o que ainda gostaria de testar.</p>
+  <p><b>Saída:</b> uma iteração explicada com evidência do teste.</p>
+</div>
+
+<h2>Requisitos mínimos do mini projeto</h2>
+<ul>
+  <li>O título deixa claro o assunto da oficina e o principal benefício.</li>
+  <li>O conteúdo está organizado com HTML semântico e títulos em ordem.</li>
+  <li>A ação principal tem um rótulo específico, como “Quero participar”.</li>
+  <li>Se houver formulário, cada campo tem um <code>&lt;label&gt;</code> visível; explique que, sem um serviço conectado, ele não envia inscrições.</li>
+  <li>A página funciona em uma tela estreita e pode ser percorrida com Tab e Enter.</li>
+  <li>Informações importantes não dependem somente de cor; o foco do teclado permanece visível.</li>
+</ul>
+
+<h2>Checklist para a revisão em dupla</h2>
+<ol>
+  <li>Sem receber explicações, consigo dizer para quem é a oficina?</li>
+  <li>Encontro o conteúdo, a data/local e a ação principal?</li>
+  <li>Consigo navegar pelos links, campos e botões usando apenas o teclado?</li>
+  <li>Em uma tela estreita, o texto continua legível e não há rolagem horizontal?</li>
+  <li>Qual foi a principal hesitação observada e qual mudança a equipe fez?</li>
+</ol>
+
+<h2>Uma versão compacta — 60 minutos</h2>
+<p>Use 5 min para aquecimento, 10 min para definir pessoa e tarefa, 10 min para wireframe, 20 min para HTML/CSS, 10 min para teste em dupla e 5 min para compartilhar uma melhoria. Deixe JavaScript como extensão ou próxima aula.</p>
+
+<h2>Materiais do curso para apoiar a aula</h2>
+<ul class="links">
+  <li><a href="02_na_pratica/04_exemplo_oficina_ux_web.html">Exemplo de página da oficina para analisar e adaptar</a> (não recebe inscrições)</li>
+  <li><a href="02_na_pratica/05_prototipo_painel_sensor.html">Prototipagem de painel de sensor: cenários e teste de usabilidade</a></li>
+  <li><a href="01_conceitos/01_o_que_e_ux_ui.html">UX e UI: conceitos iniciais</a></li>
+  <li><a href="01_conceitos/02_usuario_e_pesquisa.html">Pesquisa, persona e história do usuário</a></li>
+  <li><a href="01_conceitos/04_hierarquia_visual_layout.html">Hierarquia visual e layout</a></li>
+  <li><a href="01_conceitos/06_acessibilidade.html">Acessibilidade</a></li>
+  <li><a href="02_na_pratica/01_antes_depois_formulario.html">Prática: antes e depois de um formulário</a></li>
+  <li><a href="02_na_pratica/03_checklist_ux.html">Checklist de UX</a></li>
+  <li><a href="../web/01_html/07_semantica.html">Web: HTML semântico</a></li>
+  <li><a href="../web/02_css/07_responsivo.html">Web: CSS responsivo</a></li>
+  <li><a href="../web/03_javascript/06_dom.html">Web: JavaScript e DOM</a></li>
+</ul>
+
+<div class="exercicio">
+  <b>Fechamento (bilhete de saída)</b>
+  <p>Antes de encerrar, cada estudante responde: “Quem é o usuário da minha página?”, “O que mudei depois do teste?” e “O que ainda preciso validar?”.</p>
+</div>
+
+<p class="navegacao"><a href="01_conceitos/01_o_que_e_ux_ui.html">Começar pelas aulas de UX &rarr;</a></p>
+</body>
+</html>
+<!-- Executar (PowerShell): powershell -ExecutionPolicy Bypass -File ".\ux_design\abrir.ps1" 00_roteiro_aula_ux_web -->

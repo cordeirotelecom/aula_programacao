@@ -1,0 +1,71 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo de página - Oficina UX e Web</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #242033; background: #f7f5fc; line-height: 1.6; }
+.container { width: min(100% - 2rem, 960px); margin: 0 auto; }
+header { background: #33216e; color: #fff; padding: 3rem 0; }
+h1, h2 { line-height: 1.2; }
+h1 { max-width: 22ch; font-size: clamp(2rem, 6vw, 3rem); }
+main { padding: 1rem 0 3rem; }
+section { margin-top: 2rem; }
+.destaque { max-width: 60ch; font-size: 1.1rem; }
+.botao { display: inline-block; padding: .8rem 1.2rem; border-radius: .4rem; background: #fff; color: #33216e; font-weight: bold; text-decoration: none; }
+a:focus-visible { outline: 3px solid #e08b00; outline-offset: 4px; }
+.cartoes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.cartao { flex: 1 1 220px; padding: 1rem; border: 1px solid #d5cdec; border-radius: .5rem; background: #fff; }
+.cartao h3 { margin-top: 0; }
+.aviso { padding: 1rem; border-left: 4px solid #5f3dc4; background: #eae4fa; }
+footer { padding: 1.5rem 0; background: #eae4fa; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <p>Exemplo didático · UX + Web</p>
+    <h1>Crie páginas que fazem sentido para as pessoas</h1>
+    <p class="destaque">Uma oficina para iniciantes aprenderem a planejar, construir e testar uma página usando UX, HTML e CSS.</p>
+    <a class="botao" href="#participar">Como participar</a>
+  </div>
+</header>
+
+<main class="container">
+  <section aria-labelledby="aprender">
+    <h2 id="aprender">O que você vai aprender</h2>
+    <div class="cartoes">
+      <article class="cartao">
+        <h3>Entender a pessoa</h3>
+        <p>Identifique uma necessidade e a tarefa que o visitante deseja realizar.</p>
+      </article>
+      <article class="cartao">
+        <h3>Construir a página</h3>
+        <p>Organize as informações com HTML semântico e adapte o layout com CSS.</p>
+      </article>
+      <article class="cartao">
+        <h3>Testar e melhorar</h3>
+        <p>Observe outra pessoa usando a página e faça uma melhoria baseada no teste.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="participar">
+    <h2 id="participar">Como participar</h2>
+    <p><strong>Público:</strong> pessoas iniciantes interessadas em UX e desenvolvimento Web.</p>
+    <p><strong>Data e local:</strong> serão informados pelo professor.</p>
+    <p class="aviso"><strong>Este é apenas um exemplo para a aula.</strong> Não há inscrição conectada. Para uma oficina real, substitua este aviso por instruções de inscrição e dados confirmados.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="../00_roteiro_aula_ux_web.html">Voltar ao roteiro da aula</a>
+  </div>
+</footer>
+</body>
+</html>
+<!-- Executar (PowerShell): powershell -ExecutionPolicy Bypass -File ".\ux_design\abrir.ps1" 04_exemplo_oficina_ux_web -->
