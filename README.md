@@ -5,6 +5,12 @@ Aprenda C passo a passo, avance para conteudos intermediarios e aplicacoes prati
 
 Todos os comandos abaixo sao para **Windows PowerShell**. Nao precisa abrir como administrador, editar o PATH na mao nem digitar seu nome de usuario: apenas **copie, cole e pressione Enter**.
 
+## Mapa de trilhas por nivel
+
+Abra [mapa_curso.html](mapa_curso.html) no navegador para escolher uma trilha, consultar pre-requisitos, seguir os passos e localizar cada modulo. A organizacao e pedagogica: os arquivos continuam nas pastas originais para preservar os links e comandos existentes.
+
+Para analise de dados, Big Data, inteligencia artificial e machine learning, comece pela [trilha de dados e IA](dados_ia/index.html). Os exemplos usam Python 3 e sua biblioteca padrao, com dados ficticios, sem conexao a dispositivos. A analise processa o CSV linha a linha; o classificador e apenas uma demonstracao, nao um modelo validado para uso real.
+
 ## Baixar, executar e entender (inicio rapido)
 
 | Passo | O que fazer |
@@ -65,6 +71,8 @@ curso_programacao
 |-- esp32                         (ESP32 e ESP32-S3)
 |-- sistemas_embarcados           (simulacoes em C, VHDL, conceitos)
 |-- integracao                    (ESP32 + MQTT + Node-RED + banco + app)
+|-- dados_ia                      (analise de dados, Big Data e introducao a IA/ML)
+|-- mapa_curso.html               (trilhas por nivel e localizacao dos modulos)
 |-- index.html                    (pagina com botoes Professor e Aluno)
 |-- instalar_professor.ps1        (baixa tudo e instala dependencias)
 `-- preparar_aluno.ps1            (cria pastas e arquivos em branco para o aluno)
@@ -371,6 +379,7 @@ Todas tem um `abrir.ps1` (aulas HTML) e cada aula traz no final o comando para a
 | `esp32` | ESP32 e ESP32-S3: diferencas, 13 exemplos, 4 projetos | `01_conceitos\06_escolhedor.html` |
 | `sistemas_embarcados` | Simulacoes em C, VHDL (simulado com GHDL), conceitos | `03_conceitos` |
 | `integracao` | ESP32 + MQTT + Node-RED + SQLite + app, tudo copiar e colar | `03_passo_a_passo\01_passo_a_passo_completo.html` |
+| `dados_ia` | Analise de dados, processamento em fluxo, IA e ML introdutorios | `index.html` |
 
 Abrir o passo a passo da integracao:
 

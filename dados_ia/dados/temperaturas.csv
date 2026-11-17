@@ -1,0 +1,11 @@
+sensor,dia,temperatura,estado
+A,1,20,normal
+B,2,23,normal
+A,3,25,normal
+B,4,29,alerta
+A,5,31,alerta
+B,6,34,alerta
+A,7,22,normal
+B,8,26,normal
+A,9,28,alerta
+B,10,32,alerta

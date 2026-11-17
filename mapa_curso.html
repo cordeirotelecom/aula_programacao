@@ -1,0 +1,181 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de trilhas do curso</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.6 "Segoe UI", Arial, sans-serif; color: #17283a; background: #f2f6fa; }
+header { background: #0b5394; color: white; padding: 2rem 1rem; }
+header div, main { max-width: 1050px; margin: auto; }
+main { padding: 1rem; }
+h1, h2, h3 { line-height: 1.25; }
+section { margin: 2rem 0; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+article, .caixa { background: white; border: 1px solid #d5e0eb; border-radius: .6rem; padding: 1rem; }
+article h3 { margin-top: 0; }
+.nivel { display: inline-block; background: #e2edf8; color: #064377; padding: .2rem .6rem; border-radius: 1rem; font-weight: bold; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+nav a { background: white; color: #064377; padding: .5rem .8rem; border-radius: .4rem; }
+a { color: #064b89; }
+a:focus-visible { outline: 3px solid #b65c00; outline-offset: 3px; }
+code { overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: .8rem; background: #edf3fa; }
+li { margin: .35rem 0; }
+details { margin: .5rem 0; }
+</style>
+</head>
+<body>
+<header><div>
+<h1>Mapa do curso: escolha sua trilha</h1>
+<p>Do primeiro programa a projetos de Web, redes, dados, IA e sistemas embarcados.</p>
+<nav aria-label="Navegação do mapa">
+<a href="#comecar">Como começar</a><a href="#iniciante">Iniciante</a><a href="#intermediario">Intermediário</a><a href="#avancado">Avançado</a><a href="#estrutura">Estrutura completa</a>
+</nav>
+</div></header>
+<main>
+<section id="comecar">
+<h2>Como usar este mapa</h2>
+<div class="caixa">
+<ol>
+<li>Escolha um objetivo abaixo. Os níveis indicam uma ordem sugerida, não uma exigência rígida; cada trilha informa o que é útil saber antes.</li>
+<li>Abra o primeiro material, siga os passos e faça os exercícios. Depois passe à atividade ou projeto indicado.</li>
+<li>Links para HTML abrem no navegador. Arquivos <code>.py</code>, <code>.c</code>, <code>.cpp</code>, <code>.ino</code> e <code>.vhd</code> são códigos: abra-os no VS Code ou na ferramenta indicada; o navegador pode apenas mostrar ou baixar o arquivo.</li>
+<li>No Windows, abra o PowerShell na pasta do curso. Para executar exemplos Python, instale Python 3; para C/C++, instale GCC. Arduino e ESP32 precisam de Arduino IDE e placa para envio; VHDL usa GHDL. Aulas HTML podem ser abertas diretamente.</li>
+</ol>
+<p>Se aparecer uma restrição de execução no PowerShell, use <code>powershell -ExecutionPolicy Bypass -File ".\rodar.ps1" NOME</code>. Para instalar e conhecer o portal, consulte a <a href="index.html">página inicial</a> e o <a href="LEIA-ME.html">guia de instalação</a>.</p>
+<p>As pastas originais permanecem no lugar: esta página organiza o percurso sem quebrar os endereços existentes. A estrutura ao final mostra onde encontrar cada parte.</p>
+</div>
+</section>
+
+<section id="iniciante">
+<h2><span class="nivel">Nível 1</span> Começar do zero</h2>
+<div class="cartoes">
+<article>
+<h3>Python: primeiros programas</h3>
+<p><strong>Antes:</strong> nenhuma experiência. <strong>Precisa:</strong> Python 3 para executar no computador.</p>
+<ol>
+<li>Abra <a href="python/01_fundamentos/01_ola_mundo.py">o primeiro programa</a> e execute <code>.\rodar.ps1 01_ola_mundo.py</code>.</li>
+<li>Na pasta <code>python\01_fundamentos</code>, avance de variáveis até funções, na ordem; altere os exemplos e resolva os exercícios.</li>
+<li>Experimente as aplicações de rede e sensor em <code>python\02_aplicacoes</code>. Para uma demonstração no navegador, abra <a href="python/experimente.html">Experimente Python</a>.</li>
+</ol><p><strong>Depois:</strong> siga para análise de dados ou redes.</p>
+</article>
+<article>
+<h3>C ou C++: fundamentos</h3>
+<p><strong>Antes:</strong> nenhuma experiência. <strong>Precisa:</strong> GCC/G++.</p>
+<ol>
+<li>Escolha <a href="c/01_fundamentos/01_ola_mundo.c">C</a> ou <a href="cpp/01_fundamentos/01_ola_mundo.cpp">C++</a>. Execute <code>.\rodar.ps1 01_ola_mundo.c</code> ou <code>.\rodar.ps1 01_ola_mundo.cpp</code>.</li>
+<li>Em <code>01_fundamentos</code>, estude variáveis, operações, decisões, repetições, vetores e funções.</li>
+<li>Edite os exemplos e resolva os exercícios comentados. Depois, siga para <code>02_intermediario</code> e <code>03_aplicacoes_praticas</code>.</li>
+</ol><p><strong>Depois:</strong> sistemas embarcados e Arduino.</p>
+</article>
+<article>
+<h3>Web: HTML, CSS e JavaScript</h3>
+<p><strong>Antes:</strong> nenhuma experiência. <strong>Precisa:</strong> navegador e editor.</p>
+<ol>
+<li>Comece pela <a href="web/01_html/01_primeira_pagina.html">primeira página HTML</a>; siga as aulas de <code>web\01_html</code>.</li>
+<li>Avance por <code>web\02_css</code> e <code>web\03_javascript</code>; modifique os exemplos no editor e atualize o navegador.</li>
+<li>Monte ou adapte a <a href="web/04_projetos/lista_tarefas/index.html">lista de tarefas</a> e teste em tela estreita e com teclado.</li>
+</ol><p><strong>Depois:</strong> UX e aplicações Mobile IoT.</p>
+</article>
+<article>
+<h3>UX e prototipagem</h3>
+<p><strong>Antes:</strong> nenhuma experiência; conhecimentos básicos de Web ajudam na implementação.</p>
+<ol>
+<li>Leia <a href="ux_design/01_conceitos/01_o_que_e_ux_ui.html">UX e UI</a> e as demais aulas de <code>ux_design\01_conceitos</code>.</li>
+<li>Siga o <a href="ux_design/00_roteiro_aula_ux_web.html">roteiro UX + Web</a>; desenhe um wireframe e teste com outra pessoa.</li>
+<li>Explore o <a href="ux_design/02_na_pratica/05_prototipo_painel_sensor.html">protótipo de sensor</a>, observe os estados e faça uma melhoria. Resolva os <a href="ux_design/03_exercicios/exercicios_ux.html">exercícios</a>.</li>
+</ol></article>
+<article>
+<h3>Redes: primeiros conceitos</h3>
+<p><strong>Antes:</strong> aritmética básica. <strong>Precisa:</strong> navegador.</p>
+<ol>
+<li>Abra o <a href="redes/index.html">mapa de redes</a> e comece por “Para que serve?”.</li>
+<li>Estude binário, IP, máscara e sub-redes; pratique no <a href="redes/05_laboratorio/index.html">laboratório interativo</a>.</li>
+<li>Resolva os <a href="redes/04_exercicios/exercicios_sub_redes.html">exercícios</a>; avance para VLSM, protocolos e projeto de rede.</li>
+</ol></article>
+<article>
+<h3>Arduino: entradas e saídas</h3>
+<p><strong>Antes:</strong> fundamentos de C/C++. <strong>Precisa:</strong> Arduino IDE; placa e componentes para montar os circuitos.</p>
+<ol>
+<li>Abra <a href="arduino/01_blink_led/01_blink_led.ino">o exemplo de LED</a> na Arduino IDE e leia o código.</li>
+<li>Confira a pinagem e os componentes apropriados à placa antes de montar. Compile e envie somente com a placa configurada.</li>
+<li>Avance pelas pastas numeradas: botão, semáforo, PWM, sensores e projeto de alarme. Compare o uso de <code>delay</code> com <code>millis</code>.</li>
+</ol></article>
+</div>
+</section>
+
+<section id="intermediario">
+<h2><span class="nivel">Nível 2</span> Aplicar e conectar</h2>
+<div class="cartoes">
+<article>
+<h3>Análise de dados e Big Data</h3>
+<p><strong>Antes:</strong> Python básico, listas, laços e funções.</p>
+<ol><li>Abra a <a href="dados_ia/index.html">trilha de dados e IA</a> e examine o CSV fictício.</li><li>Execute a análise de temperaturas, confira as médias e faça os exercícios.</li><li>Estude processamento em fluxo e discuta particionamento, dados duplicados e limites do exemplo.</li></ol>
+</article>
+<article>
+<h3>Sistemas embarcados</h3>
+<p><strong>Antes:</strong> C básico e noções de entradas/saídas. <strong>Precisa:</strong> GCC para as simulações.</p>
+<ol><li>Leia <a href="sistemas_embarcados/03_conceitos/01_o_que_e_sistema_embarcado.html">os conceitos iniciais</a> e siga as aulas numeradas.</li><li>Estude <a href="sistemas_embarcados/03_conceitos/07_monitor_temporizado.html">o monitor temporizado</a> e execute sua simulação em C.</li><li>Experimente as demais simulações e resolva os <a href="sistemas_embarcados/04_exercicios/exercicios_embarcados.html">exercícios</a>.</li></ol>
+</article>
+<article>
+<h3>ESP32 e projetos conectados</h3>
+<p><strong>Antes:</strong> Arduino/C++, eletrônica básica e noções de redes. <strong>Precisa:</strong> Arduino IDE e placa para testar hardware.</p>
+<ol><li>Leia o <a href="esp32/01_conceitos/07_roteiro_passo_a_passo.html">roteiro ESP32</a>, incluindo pinagem e instalação.</li><li>Compile os exemplos de <code>esp32\02_passo_a_passo</code> na ordem e teste primeiro serial e LED.</li><li>Escolha um dos <a href="esp32/03_projetos/projetos_esp32.html">projetos</a> e siga suas instruções.</li></ol>
+</article>
+<article>
+<h3>Mobile e IoT</h3>
+<p><strong>Antes:</strong> HTML, CSS, JavaScript e fundamentos de redes.</p>
+<ol><li>Leia <a href="mobile_iot/01_conceitos/01_visao_geral_mobile_iot.html">a visão geral</a> e os conceitos de API e segurança.</li><li>Siga <a href="mobile_iot/02_pwa_passo_a_passo/01_pagina_mobile.html">o passo a passo PWA</a>; observe os estados da interface.</li><li>Explore o <a href="mobile_iot/03_projetos/painel_sensores/index.html">painel de sensores</a> e consulte suas instruções antes de conectar serviços ou uma placa.</li></ol>
+</article>
+</div>
+</section>
+
+<section id="avancado">
+<h2><span class="nivel">Nível 3</span> Projetar e integrar</h2>
+<div class="cartoes">
+<article>
+<h3>Inteligência artificial e machine learning</h3>
+<p><strong>Antes:</strong> Python e análise de dados; matemática básica ajuda a avaliar resultados.</p>
+<ol><li>Na <a href="dados_ia/index.html">trilha de dados e IA</a>, diferencie IA, ML e IA generativa e discuta privacidade.</li><li>Execute o classificador de vizinho mais próximo, identifique treino e teste e confira as previsões.</li><li>Analise limitações, erros e vazamento de dados; não trate os dados fictícios como validação para uso real.</li></ol>
+</article>
+<article>
+<h3>VHDL e circuitos digitais</h3>
+<p><strong>Antes:</strong> lógica digital e conceitos de embarcados. <strong>Precisa:</strong> GHDL para simular.</p>
+<ol><li>Leia os exemplos em <code>sistemas_embarcados\01_vhdl\aulas</code>, começando por <a href="sistemas_embarcados/01_vhdl/aulas/01_porta_and.vhd">porta AND</a>.</li><li>Execute <code>powershell -ExecutionPolicy Bypass -File ".\sistemas_embarcados\01_vhdl\simular.ps1" 01_porta_and</code>.</li><li>Compare simulação e tabela-verdade; avance para multiplexador, contador e máquina de estados.</li></ol>
+</article>
+<article>
+<h3>Integração IoT</h3>
+<p><strong>Antes:</strong> redes, Web, ESP32 e noções de APIs. <strong>Precisa:</strong> ferramentas e dependências descritas no roteiro.</p>
+<ol><li>Entenda <a href="integracao/01_conceitos/01_como_as_pecas_se_encaixam.html">como as peças se encaixam</a>.</li><li>Siga o <a href="integracao/03_passo_a_passo/01_passo_a_passo_completo.html">passo a passo completo</a> para configurar e testar.</li><li>Observe o caminho sensor → MQTT → aplicação → banco; execute o teste indicado no roteiro e investigue falhas por etapa.</li></ol>
+</article>
+</div>
+</section>
+
+<section id="estrutura">
+<h2>Onde está cada conteúdo</h2>
+<div class="caixa">
+<p>Este inventário mostra as pastas de conteúdo e os principais arquivos de apoio. As pastas numeradas preservam sua ordem original. Consulte as trilhas acima para links e instruções de execução.</p>
+<ul>
+<li><code>c</code> e <code>cpp</code>: <code>01_fundamentos</code>, <code>02_intermediario</code>, <code>03_aplicacoes_praticas</code>, <code>04_sistemas_embarcados</code>.</li>
+<li><code>python</code>: <code>01_fundamentos</code>, <code>02_aplicacoes</code>, <code>experimente.html</code>.</li>
+<li><code>web</code>: <code>01_html</code>, <code>02_css</code>, <code>03_javascript</code>, <code>04_projetos</code> (calculadora, lista de tarefas e relógio).</li>
+<li><code>redes</code>: <code>01_teoria</code>, <code>02_calculos_em_c</code>, <code>03_calculadora_web</code>, <code>04_exercicios</code>, <code>05_laboratorio</code>, <code>06_python</code>; <a href="redes/index.html">mapa detalhado</a>.</li>
+<li><code>arduino</code>: 15 exemplos em pastas numeradas, de LED e botão a sensores e alarme.</li>
+<li><code>esp32</code>: <code>01_conceitos</code>, <code>02_passo_a_passo</code>, <code>03_projetos</code>, <code>04_exercicios</code>.</li>
+<li><code>sistemas_embarcados</code>: <code>01_vhdl</code>, <code>02_simulacoes_c</code>, <code>03_conceitos</code>, <code>04_exercicios</code>.</li>
+<li><code>ux_design</code>: <code>01_conceitos</code>, <code>02_na_pratica</code>, <code>03_exercicios</code> e roteiro de aula.</li>
+<li><code>mobile_iot</code>: <code>01_conceitos</code>, <code>02_pwa_passo_a_passo</code>, <code>03_projetos</code>, <code>04_firmware_esp32</code>, <code>05_exercicios</code>.</li>
+<li><code>integracao</code>: <code>01_conceitos</code>, <code>02_projeto</code>, <code>03_passo_a_passo</code>, <code>04_exercicios</code>.</li>
+<li><code>dados_ia</code>: <a href="dados_ia/index.html">aulas e exercícios</a>, programas de análise e classificação, <code>dados\temperaturas.csv</code> fictício.</li>
+<li><code>laboratorio</code>: portal local e servidor; abra <code>abrir_laboratorio.bat</code> e consulte as instruções da <a href="index.html">página inicial</a>.</li>
+</ul>
+<p>Na raiz: <code>rodar.ps1</code> executa ou abre arquivos por nome; <code>executar.ps1</code> compila C/C++; <code>COMECE_AQUI.bat</code> e <code>ABRIR_NO_VSCODE.bat</code> ajudam a iniciar. Cada módulo HTML possui seu próprio <code>abrir.ps1</code> quando disponível. <code>.vscode</code> guarda configurações do editor.</p>
+</div>
+</section>
+<p><a href="index.html">← Voltar à página inicial</a></p>
+</main>
+</body>
+</html>

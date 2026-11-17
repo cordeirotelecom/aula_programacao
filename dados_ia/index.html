@@ -1,0 +1,72 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha de análise de dados, Big Data e IA</title>
+<style>
+body { max-width: 900px; margin: auto; padding: 1rem; font: 1rem/1.6 Arial, sans-serif; color: #17283a; }
+h1, h2 { color: #064b80; line-height: 1.25; }
+section { margin: 2rem 0; border-top: 1px solid #bbb; }
+pre { overflow-x: auto; padding: 1rem; background: #edf3fa; }
+code { overflow-wrap: anywhere; }
+.aviso { padding: .8rem; border-left: 4px solid #a35400; background: #fff3da; }
+a:focus-visible { outline: 3px solid #a35400; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<h1>Trilha de análise de dados, Big Data e inteligência artificial</h1>
+<p>Comece pelos <a href="../python/01_fundamentos/01_ola_mundo.py">fundamentos de Python</a>, em especial listas, laços e funções. Esta trilha usa Python 3 e somente sua biblioteca padrão; não precisa de internet nem de sensores.</p>
+<div class="aviso"><strong>Dados fictícios:</strong> exemplos pedagógicos, não medições reais. As classificações não devem ser usadas para controlar equipamentos ou tomar decisões de segurança.</div>
+
+<section>
+<h2>1. Iniciante: análise de dados</h2>
+<p><strong>Objetivo:</strong> transformar leituras em uma resposta verificável. Um CSV organiza dados em linhas e colunas; aqui cada linha tem sensor, dia, temperatura e estado.</p>
+<ol>
+<li>Abra <a href="dados/temperaturas.csv">temperaturas.csv</a> no editor e identifique as quatro colunas. As temperaturas e rótulos foram criados para a aula.</li>
+<li>Na pasta do curso, execute o programa abaixo. Ele lê as linhas e calcula a média geral e a média por sensor.</li>
+<li>Confira o resultado manualmente: 10 leituras, média geral 27,0 °C; A: 25,2 °C; B: 28,8 °C.</li>
+<li>Examine <a href="01_analise_temperaturas.py">o código</a> e acrescente o cálculo da maior temperatura. Confira com o CSV.</li>
+</ol>
+<pre><code>powershell -ExecutionPolicy Bypass -File ".\rodar.ps1" 01_analise_temperaturas.py</code></pre>
+<p>Antes de analisar dados reais, verifique unidades, registros ausentes, duplicados e valores fora de faixa; documente suas decisões. Dados pessoais exigem tratamento adequado de privacidade.</p>
+</section>
+
+<section>
+<h2>2. Intermediário: Big Data</h2>
+<p>Big Data descreve desafios de volume, velocidade e variedade que podem exigir novas formas de armazenamento e processamento. Não é uma quantidade fixa nem sinônimo de inteligência artificial.</p>
+<ol>
+<li>No programa de análise, observe o <code>for</code> sobre o CSV: cada linha é processada sem guardar o arquivo inteiro.</li>
+<li>Compare com ler tudo em uma lista. O programa em fluxo guarda somas e contagens por sensor: a memória usada pelas agregações também cresce com a quantidade de sensores distintos.</li>
+<li>Imagine muitas fontes e máquinas: descreva como particionar por sensor, calcular somas e contagens parciais e combiná-las para obter a média global. Não faça média simples das médias de grupos com quantidades diferentes.</li>
+<li>Discuta falhas, dados atrasados, duplicados e controle de acesso antes de pensar em ferramentas distribuídas.</li>
+</ol>
+<p>Este arquivo pequeno demonstra processamento em fluxo no próprio computador; ele <strong>não</strong> é um ambiente distribuído nem uma demonstração de desempenho de Big Data.</p>
+</section>
+
+<section>
+<h2>3. Intermediário: inteligência artificial</h2>
+<p>IA reúne técnicas para realizar tarefas que associamos à inteligência, como classificar ou gerar conteúdo. Aprendizado de máquina (ML) é uma área da IA em que modelos aprendem padrões a partir de dados. IA generativa produz conteúdo e pode apresentar respostas incorretas: confira fontes e não envie dados sensíveis a serviços externos.</p>
+<ol>
+<li>Formule uma pergunta: “uma temperatura se parece mais com exemplos normais ou de alerta?”.</li>
+<li>Defina entrada (temperatura), saída (rótulo) e quem criou os rótulos; aqui os dados são fictícios e os rótulos foram escolhidos para a aula.</li>
+<li>Discuta erros possíveis, representatividade e impacto de uma classificação incorreta. Uma previsão é diferente de uma garantia.</li>
+</ol>
+</section>
+
+<section>
+<h2>4. Avançado: primeiro modelo de machine learning</h2>
+<p>O exemplo usa aprendizado supervisionado: os exemplos de treino incluem temperatura e rótulo. O classificador de um vizinho (<em>1-nearest neighbor</em>) procura no treino a temperatura mais próxima e copia seu rótulo. Em empate, este código escolhe o primeiro exemplo do arquivo.</p>
+<ol>
+<li>Leia <a href="02_classificador_vizinho.py">o código</a>. As seis primeiras linhas de dados são treino; as quatro últimas são teste e não participam da escolha dos vizinhos.</li>
+<li>Execute o comando. Resultado esperado para o arquivo original: quatro acertos em quatro exemplos de teste.</li>
+<li>Mude uma temperatura de teste, preveja o rótulo pelo vizinho mais próximo e confira. Restaure o arquivo após o exercício.</li>
+<li>Explique por que quatro acertos em dados artificiais não demonstram qualidade em dados reais. Discuta amostras maiores e representativas, teste independente, vazamento de dados e métricas além da acurácia.</li>
+</ol>
+<pre><code>powershell -ExecutionPolicy Bypass -File ".\rodar.ps1" 02_classificador_vizinho.py</code></pre>
+<p>Esta divisão fixa facilita a reprodução, mas não representa por si só uma avaliação robusta. A divisão adequada depende do problema: dados temporais ou de sensores relacionados podem exigir separação por tempo ou por dispositivo.</p>
+</section>
+<p><a href="../mapa_curso.html">← Voltar ao mapa de trilhas</a></p>
+</body>
+</html>
