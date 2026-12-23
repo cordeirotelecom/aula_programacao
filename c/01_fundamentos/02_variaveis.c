@@ -8,7 +8,7 @@ int main(void)
     int idade = 18;            /* int: numero inteiro */
     float temperatura = 23.5f; /* float: numero com virgula */
     char inicial = 'A';        /* char: um unico caractere */
-_
+
     /* %d mostra int, %f mostra float, %c mostra char. */
     printf("Idade: %d\n", idade);
     printf("Temperatura: %.1f graus\n", temperatura);
