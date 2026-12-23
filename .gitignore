@@ -1,6 +1,7 @@
 node_modules/
 *.exe
 *.o
+*.class
 dados.db
 dados.db-*
 integracao/02_projeto/node-red/*

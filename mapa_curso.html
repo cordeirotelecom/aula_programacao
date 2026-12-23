@@ -42,8 +42,8 @@ details { margin: .5rem 0; }
 <ol>
 <li>Escolha um objetivo abaixo. Os níveis indicam uma ordem sugerida, não uma exigência rígida; cada trilha informa o que é útil saber antes.</li>
 <li>Abra o primeiro material, siga os passos e faça os exercícios. Depois passe à atividade ou projeto indicado.</li>
-<li>Links para HTML abrem no navegador. Arquivos <code>.py</code>, <code>.c</code>, <code>.cpp</code>, <code>.ino</code> e <code>.vhd</code> são códigos: abra-os no VS Code ou na ferramenta indicada; o navegador pode apenas mostrar ou baixar o arquivo.</li>
-<li>No Windows, abra o PowerShell na pasta do curso. Para executar exemplos Python, instale Python 3; para C/C++, instale GCC. Arduino e ESP32 precisam de Arduino IDE e placa para envio; VHDL usa GHDL. Aulas HTML podem ser abertas diretamente.</li>
+<li>Links para HTML abrem no navegador. Arquivos <code>.py</code>, <code>.java</code>, <code>.c</code>, <code>.cpp</code>, <code>.ino</code> e <code>.vhd</code> são códigos: abra-os no VS Code ou na ferramenta indicada; o navegador pode apenas mostrar ou baixar o arquivo.</li>
+<li>No Windows, abra o PowerShell na pasta do curso. Para executar exemplos Python, instale Python 3; para Java, instale o JDK separadamente; para C/C++, instale GCC. Arduino e ESP32 precisam de Arduino IDE e placa para envio; VHDL usa GHDL. Aulas HTML podem ser abertas diretamente.</li>
 </ol>
 <p>Se aparecer uma restrição de execução no PowerShell, use <code>powershell -ExecutionPolicy Bypass -File ".\rodar.ps1" NOME</code>. Para instalar e conhecer o portal, consulte a <a href="index.html">página inicial</a> e o <a href="LEIA-ME.html">guia de instalação</a>.</p>
 <p>As pastas originais permanecem no lugar: esta página organiza o percurso sem quebrar os endereços existentes. A estrutura ao final mostra onde encontrar cada parte.</p>
@@ -53,6 +53,11 @@ details { margin: .5rem 0; }
 <section id="iniciante">
 <h2><span class="nivel">Nível 1</span> Começar do zero</h2>
 <div class="cartoes">
+<article>
+<h3>Java e padrões de projeto</h3>
+<p><strong>Antes:</strong> nenhuma experiência. <strong>Precisa:</strong> JDK 21 ou superior para executar os exemplos; a instalação é explicada na primeira aula.</p>
+<ol><li>Comece pela <a href="java/comecar.html">aula guiada com slides e atividades</a> e configure o JDK.</li><li>Compile o primeiro programa e avance por fundamentos, métodos e orientação a objetos na <a href="java/index.html">trilha de Java</a>.</li><li>Estude Strategy, fábricas e Observer com exemplos executáveis, exercícios e revisão para concursos.</li></ol>
+</article>
 <article>
 <h3>Python: primeiros programas</h3>
 <p><strong>Antes:</strong> nenhuma experiência. <strong>Precisa:</strong> Python 3 para executar no computador.</p>
@@ -161,6 +166,7 @@ details { margin: .5rem 0; }
 <ul>
 <li><code>c</code> e <code>cpp</code>: <code>01_fundamentos</code>, <code>02_intermediario</code>, <code>03_aplicacoes_praticas</code>, <code>04_sistemas_embarcados</code>.</li>
 <li><code>python</code>: <code>01_fundamentos</code>, <code>02_aplicacoes</code>, <code>experimente.html</code>.</li>
+<li><code>java</code>: <a href="java/index.html">aulas de Java e padrões de projeto</a> e exemplos executáveis em <code>exemplos</code>.</li>
 <li><code>web</code>: <code>01_html</code>, <code>02_css</code>, <code>03_javascript</code>, <code>04_projetos</code> (calculadora, lista de tarefas e relógio).</li>
 <li><code>redes</code>: <code>01_teoria</code>, <code>02_calculos_em_c</code>, <code>03_calculadora_web</code>, <code>04_exercicios</code>, <code>05_laboratorio</code>, <code>06_python</code>; <a href="redes/index.html">mapa detalhado</a>.</li>
 <li><code>arduino</code>: 15 exemplos em pastas numeradas, de LED e botão a sensores e alarme.</li>

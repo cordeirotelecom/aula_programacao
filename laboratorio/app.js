@@ -24,6 +24,7 @@ function grupoProgramaDe(programa) {
 function grupoAulaDe(material) {
   const nomes = {
     web: "Web",
+    java: "Java",
     redes: "Redes",
     ux_design: "UX/Design",
     mobile_iot: "Mobile IoT",
@@ -121,6 +122,12 @@ function materialEhHardware(material) {
   return [".ino", ".vhd"].includes(material.extensao);
 }
 
+function tituloMaterial(material) {
+  if (material.id === "java/comecar.html") return "Java: primeira aula guiada";
+  if (material.id === "java/index.html") return "Java e padrões de projeto";
+  return material.nome.replace(/\.html$/i, "").replaceAll("_", " ");
+}
+
 function renderizarBiblioteca(redes) {
   const sufixo = redes ? "redes" : "aula";
   const grupo = redes ? grupoRedes : grupoAula;
@@ -142,7 +149,7 @@ function renderizarBiblioteca(redes) {
     botao.className = "item-material";
     botao.classList.toggle("selecionado", el(iframeId).dataset.id === material.id);
     const nome = document.createElement("b");
-    nome.textContent = material.nome.replace(/\.html$/i, "").replaceAll("_", " ");
+    nome.textContent = tituloMaterial(material);
     const caminho = document.createElement("small");
     caminho.textContent = material.id;
     botao.append(nome, caminho);
@@ -166,7 +173,7 @@ function abrirAula(material, redes = false) {
   iframe.src = urlCurso(material.id);
   iframe.hidden = false;
   el(`placeholder-${sufixo}`).hidden = true;
-  el(`titulo-${sufixo}`).textContent = material.nome.replace(/\.html$/i, "").replaceAll("_", " ");
+  el(`titulo-${sufixo}`).textContent = tituloMaterial(material);
   const link = el(`abrir-${sufixo}`);
   link.href = urlCurso(material.id);
   link.hidden = false;

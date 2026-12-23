@@ -1,0 +1,323 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comece aqui: Java passo a passo</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f1f6fb; color: #17283a; font: 1rem/1.6 "Segoe UI", Arial, sans-serif; }
+header { background: #0b456f; color: #fff; padding: 1.25rem 1rem; }
+header div, main, footer { max-width: 900px; margin: auto; }
+header a { color: #fff; }
+header h1 { margin: .4rem 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; }
+main, footer { padding: 1rem; }
+.slide { background: #fff; border: 1px solid #cedce9; border-radius: .8rem; padding: clamp(1rem, 4vw, 2rem); margin: 1rem 0; }
+.slide h2 { color: #064b80; line-height: 1.25; margin-top: .25rem; }
+.etapa { color: #235d43; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+pre { background: #10283e; color: #f1f7fc; border-radius: .5rem; padding: 1rem; overflow-x: auto; }
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+li { margin: .4rem 0; }
+a { color: #064b89; }
+button, .botao { display: inline-block; border: 0; border-radius: .5rem; background: #0b5394; color: #fff; padding: .7rem 1rem; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+button:disabled { background: #d3dce4; color: #435260; cursor: not-allowed; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #b65c00; outline-offset: 3px; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+progress { width: min(100%, 15rem); height: 1rem; }
+.controles { display: flex; justify-content: space-between; gap: .75rem; margin: 1rem 0; }
+.atividade { padding: 1rem; background: #eff7f2; border-left: 4px solid #2e8a5a; border-radius: .35rem; margin: 1rem 0; }
+.aviso { padding: .8rem; background: #fff4dc; border-left: 4px solid #a35400; }
+fieldset { border: 0; padding: 0; margin: 0 0 .75rem; }
+legend { font-weight: 700; margin-bottom: .5rem; }
+fieldset label { display: block; margin: .4rem 0; }
+input[type="number"] { display: block; width: min(100%, 16rem); padding: .5rem; font: inherit; margin: .25rem 0 .75rem; }
+.resultado { font-weight: 600; min-height: 1.6em; }
+details { margin: 1rem 0; }
+summary { color: #064b89; cursor: pointer; font-weight: 600; }
+footer { color: #40596d; }
+@media print {
+  .slide[hidden] { display: block !important; }
+  #navegacao, .barra, button { display: none; }
+  .slide { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header><div>
+<nav aria-label="Navegação"><a href="../index.html">Página inicial</a> · <a href="index.html">Todas as aulas de Java</a></nav>
+<h1>Comece aqui: Java passo a passo</h1>
+<p>Uma primeira aula guiada para aprender e ensinar, mesmo sem experiência anterior.</p>
+</div></header>
+<main>
+<div class="barra" id="progresso" hidden>
+  <label for="progresso-aula">Progresso da apresentação</label>
+  <progress id="progresso-aula" value="1" max="10"></progress>
+  <span id="indicador" role="status" aria-live="polite"></span>
+</div>
+<noscript><p class="aviso">O JavaScript está desativado: todos os slides aparecem em sequência, mas as atividades interativas não funcionam. Para usá-las, habilite JavaScript no navegador.</p></noscript>
+
+<section class="slide" aria-labelledby="slide01">
+<span class="etapa">01 · Boas-vindas</span>
+<h2 id="slide01" tabindex="-1">Comece com um passo de cada vez</h2>
+<p>Você não precisa conhecer Java nem padrões de projeto. Nesta apresentação vamos entender a ideia, preparar o computador, executar um programa e experimentar exemplos simples.</p>
+<ol>
+<li>Entenda como um programa recebe, processa e mostra informações.</li>
+<li>Instale o JDK e execute o primeiro programa Java no computador.</li>
+<li>Pratique variáveis e conheça objetos e uma ideia de padrão de projeto.</li>
+</ol>
+<div class="aviso"><strong>Importante:</strong> as atividades desta página são simulações no navegador, não executam Java. Para compilar de verdade, siga as instruções dos slides 3 e 5.</div>
+<p>Use <strong>Próximo</strong> para começar. Você pode voltar, avançar sem responder e repetir qualquer atividade.</p>
+<details><summary>Para quem vai ensinar</summary><p>Projete os slides ou compartilhe a tela. Faça as perguntas antes de mostrar o resultado e dê tempo para a turma testar; o roteiro sugerido está no último slide.</p></details>
+</section>
+
+<section class="slide" aria-labelledby="slide02">
+<span class="etapa">02 · Antes do código</span>
+<h2 id="slide02" tabindex="-1">O que é programar?</h2>
+<p>Programar é descrever passos para resolver um problema. Imagine uma loja: ela recebe a quantidade e o preço de um produto, calcula o total e mostra o resultado.</p>
+<p><strong>Entrada:</strong> 2 produtos de 1500 centavos. <strong>Processamento:</strong> 2 × 1500. <strong>Saída:</strong> 3000 centavos, ou R$ 30,00.</p>
+<form class="atividade quiz" data-correta="calcular" data-acerto="Isso! Multiplicar quantidade por preço é o processamento." data-erro="Ainda não. O processamento transforma os dados recebidos em um resultado.">
+<fieldset><legend>Qual etapa faz o processamento?</legend>
+<label><input type="radio" name="resposta" value="receber"> Receber a quantidade</label>
+<label><input type="radio" name="resposta" value="calcular"> Multiplicar quantidade e preço</label>
+<label><input type="radio" name="resposta" value="mostrar"> Mostrar o total na tela</label>
+</fieldset><button type="submit">Conferir resposta</button><p class="resultado" role="status" aria-live="polite"></p>
+</form>
+<details><summary>Para quem vai ensinar</summary><p>Peça outro exemplo cotidiano, como calcular a média de duas notas. Identifiquem entrada, processamento e saída juntos.</p></details>
+</section>
+
+<section class="slide" aria-labelledby="slide03">
+<span class="etapa">03 · Preparação</span>
+<h2 id="slide03" tabindex="-1">Preparar o Java no Windows</h2>
+<p>O <strong>JDK</strong> reúne as ferramentas para criar programas Java. O <code>javac</code> compila o código; o <code>java</code> inicia sua execução. O instalador geral deste curso não instala o JDK.</p>
+<ol>
+<li>Acesse <a href="https://adoptium.net/temurin/releases/">Eclipse Temurin</a> e baixe um JDK 21 ou 25 para Windows e para a arquitetura do computador. Outra distribuição compatível também serve.</li>
+<li>Execute o instalador e siga suas instruções; se houver a opção de configurar o PATH, habilite-a. Feche e reabra o VS Code depois da instalação.</li>
+<li>No VS Code, abra a pasta do curso por <strong>Arquivo → Abrir Pasta</strong> e escolha <strong>Terminal → Novo Terminal</strong>.</li>
+<li>No PowerShell do terminal, digite cada comando e pressione Enter:</li>
+</ol>
+<pre><code>java -version
+javac -version</code></pre>
+<p>Os comandos devem mostrar versões 21 ou superiores. Esta página não verifica o JDK automaticamente. Se algum não for reconhecido, reabra o terminal e confira a instalação e o PATH; veja a <a href="index.html#aula01">aula de instalação e diagnóstico</a>.</p>
+<p>Se ainda não puder instalar, avance para conhecer os conceitos e volte a este passo antes de executar Java no slide 5.</p>
+</section>
+
+<section class="slide" aria-labelledby="slide04">
+<span class="etapa">04 · Primeiro contato</span>
+<h2 id="slide04" tabindex="-1">Leia seu primeiro programa</h2>
+<p>Abra o arquivo <a href="exemplos/OlaMundo.java">OlaMundo.java</a> no VS Code. O navegador pode apenas mostrar ou baixar o código; o arquivo está na pasta <code>java\exemplos</code> do curso.</p>
+<pre><code>public class OlaMundo {
+    public static void main(String[] args) {
+        System.out.println("Ola, mundo!");
+    }
+}</code></pre>
+<ul>
+<li><code>class OlaMundo</code> declara uma classe com o mesmo nome do arquivo.</li>
+<li><code>main</code> é o ponto de entrada deste programa.</li>
+<li><code>System.out.println</code> mostra o texto entre aspas e passa para a próxima linha.</li>
+</ul>
+<form class="atividade quiz" data-correta="ola" data-acerto="Correto! O texto entre aspas será mostrado." data-erro="Observe o texto entre aspas dentro de println.">
+<fieldset><legend>Qual mensagem o programa mostra?</legend>
+<label><input type="radio" name="resposta" value="main"> main</label>
+<label><input type="radio" name="resposta" value="ola"> Ola, mundo!</label>
+<label><input type="radio" name="resposta" value="class"> public class</label>
+</fieldset><button type="submit">Conferir resposta</button><p class="resultado" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="slide" aria-labelledby="slide05">
+<span class="etapa">05 · Mãos à obra</span>
+<h2 id="slide05" tabindex="-1">Execute Java de verdade</h2>
+<p>Com o JDK instalado e a pasta do curso aberta no VS Code, abra <strong>Terminal → Novo Terminal</strong>. Os comandos a seguir começam na <strong>raiz do curso</strong>, isto é, na pasta que contém a pasta <code>java</code>.</p>
+<ol>
+<li>Entre na pasta dos exemplos: <code>cd .\java\exemplos</code>.</li>
+<li>Compile: <code>javac OlaMundo.java</code>. Se não aparecer erro, o arquivo <code>OlaMundo.class</code> foi gerado.</li>
+<li>Execute: <code>java OlaMundo</code>. A saída esperada é <code>Ola, mundo!</code>.</li>
+</ol>
+<pre><code>cd .\java\exemplos
+javac OlaMundo.java
+java OlaMundo</code></pre>
+<p>Digite um comando por vez e pressione Enter. Na execução, use o nome da classe <strong>sem</strong> <code>.java</code> ou <code>.class</code>. Para retornar à raiz depois, use <code>cd ..\..</code>.</p>
+<p>Se o arquivo não for encontrado, digite <code>Get-Location</code> e <code>Get-ChildItem</code> para conferir a pasta; se a classe não for encontrada, confira o nome e se a compilação terminou sem erros. A <a href="index.html#aula02">aula 02</a> traz mais orientações.</p>
+<details><summary>Para quem vai ensinar</summary><p>Execute os comandos na frente da turma. Depois altere a mensagem, salve, compile novamente e mostre por que executar sem recompilar ainda usa o arquivo <code>.class</code> anterior.</p></details>
+</section>
+
+<section class="slide" aria-labelledby="slide06">
+<span class="etapa">06 · Variáveis</span>
+<h2 id="slide06" tabindex="-1">Experimente quantidade e preço</h2>
+<p>Uma variável associa um nome a um valor. Neste exemplo, <code>int</code> representa inteiros e <code>*</code> multiplica quantidade por preço em centavos.</p>
+<div class="aviso">Esta calculadora é uma <strong>simulação no navegador</strong>; ela não compila nem executa o código Java mostrado.</div>
+<form id="simulador-variaveis" class="atividade" novalidate>
+<label for="quantidade">Quantidade de produtos</label>
+<input id="quantidade" type="number" min="0" max="2147483647" step="1" value="2" required>
+<label for="preco">Preço unitário em centavos</label>
+<input id="preco" type="number" min="0" max="2147483647" step="1" value="1500" required>
+<button type="submit">Calcular e mostrar código</button>
+<p id="resultado-variaveis" class="resultado" role="status" aria-live="polite">Altere os valores e clique em calcular.</p>
+<pre><code id="codigo-variaveis">int quantidade = 2;
+int precoCentavos = 1500;
+int total = quantidade * precoCentavos;</code></pre>
+</form>
+<p>Para este exercício use inteiros não negativos; a simulação rejeita produtos que ultrapassem o limite de <code>int</code>. Em um programa real, <code>Math.multiplyExact</code> pode detectar estouro; veja a <a href="index.html#aula15">aula 15</a>.</p>
+<details><summary>Para quem vai ensinar</summary><p>Antes de calcular, peça uma previsão para quantidade 3 e preço 1000. Relacione 3000 centavos a R$ 30,00 e explique que a tela é uma simulação.</p></details>
+</section>
+
+<section class="slide" aria-labelledby="slide07">
+<span class="etapa">07 · Decisões</span>
+<h2 id="slide07" tabindex="-1">Como o programa escolhe um caminho?</h2>
+<p>Uma condição produz verdadeiro ou falso. Com <code>if</code> e <code>else</code>, o programa escolhe qual bloco executar.</p>
+<pre><code>if (totalCentavos &gt;= 3000) {
+    System.out.println("A partir de R$ 30");
+} else {
+    System.out.println("Abaixo de R$ 30");
+}</code></pre>
+<form class="atividade quiz" data-correta="acima" data-acerto="Isso! O operador &gt;= inclui o valor 3000." data-erro="Confira o sinal: &gt;= significa maior ou igual.">
+<fieldset><legend>Se o total for exatamente 3000 centavos, qual mensagem aparece?</legend>
+<label><input type="radio" name="resposta" value="acima"> A partir de R$ 30</label>
+<label><input type="radio" name="resposta" value="abaixo"> Abaixo de R$ 30</label>
+</fieldset><button type="submit">Conferir resposta</button><p class="resultado" role="status" aria-live="polite"></p>
+</form>
+<p>Veja mais exemplos e um programa completo na <a href="index.html#aula04">aula 04</a>.</p>
+</section>
+
+<section class="slide" aria-labelledby="slide08">
+<span class="etapa">08 · Objetos</span>
+<h2 id="slide08" tabindex="-1">Classe e objeto sem complicação</h2>
+<p>Uma <strong>classe</strong> define características e comportamentos. Um <strong>objeto</strong> é uma instância criada a partir dela. Por exemplo, a classe <code>Produto</code> pode definir nome e estoque; um sensor específico é um objeto com seus próprios valores.</p>
+<p>O encapsulamento ajuda a proteger o estado: em vez de alterar um estoque privado diretamente, um método pode conferir se a quantidade é válida. Veja o exemplo completo na <a href="index.html#aula06">aula 06</a>.</p>
+<form class="atividade quiz" data-correta="objeto" data-acerto="Exato! É um produto específico criado a partir da classe." data-erro="A classe é a definição; procure a alternativa que representa uma instância específica.">
+<fieldset><legend>Qual alternativa representa um objeto?</legend>
+<label><input type="radio" name="resposta" value="classe"> A definição geral da classe Produto</label>
+<label><input type="radio" name="resposta" value="objeto"> Um sensor específico com estoque 2</label>
+</fieldset><button type="submit">Conferir resposta</button><p class="resultado" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="slide" aria-labelledby="slide09">
+<span class="etapa">09 · Padrões de projeto</span>
+<h2 id="slide09" tabindex="-1">Por que falar em Strategy?</h2>
+<p>Imagine que uma loja usa regras de desconto diferentes. O padrão <strong>Strategy</strong> organiza cada regra como uma alternativa que o pedido pode usar. Assim, podemos trocar a regra sem colocar todos os cálculos dentro do pedido.</p>
+<p>Escolha uma regra para um pedido fictício de <strong>5000 centavos</strong> (R$ 50,00). Os valores correspondem ao exemplo da <a href="index.html#aula10">aula 10</a>.</p>
+<form id="simulador-strategy" class="atividade">
+<fieldset><legend>Regra de desconto</legend>
+<label><input type="radio" name="regra" value="normal" checked> Sem desconto</label>
+<label><input type="radio" name="regra" value="fixo"> Desconto fixo de 800 centavos</label>
+</fieldset>
+<button type="submit">Aplicar regra simulada</button>
+<p id="resultado-strategy" class="resultado" role="status" aria-live="polite">Escolha uma regra e aplique.</p>
+</form>
+<div class="aviso">A interação apenas simula o cálculo no navegador. O código Java executável está em <a href="exemplos/LojaStrategy.java">LojaStrategy.java</a> e deve ser compilado com o JDK.</div>
+<details><summary>Para quem vai ensinar</summary><p>Compare as saídas 5000 e 4200. Mostre a interface <code>Desconto</code> e as duas implementações no arquivo real; para um caso simples, explique que um <code>if</code> também pode ser suficiente.</p></details>
+</section>
+
+<section class="slide" aria-labelledby="slide10">
+<span class="etapa">10 · Próximos passos</span>
+<h2 id="slide10" tabindex="-1">Você já sabe por onde começar</h2>
+<ol>
+<li>Se ainda não instalou o JDK, volte ao slide 3 e verifique <code>java -version</code> e <code>javac -version</code>.</li>
+<li>Execute <code>OlaMundo.java</code> seguindo o slide 5; depois altere a mensagem e compile novamente.</li>
+<li>Estude <a href="index.html#aula03">variáveis</a>, <a href="index.html#aula04">decisões</a> e <a href="index.html#aula05">métodos</a>, nessa ordem.</li>
+<li>Avance para <a href="index.html#aula06">objetos</a> e <a href="index.html#aula07">interfaces</a>; só então estude <a href="index.html#aula09">padrões de projeto</a>.</li>
+</ol>
+<p><a class="botao" href="index.html">Abrir todas as aulas de Java</a></p>
+<details><summary>Roteiro sugerido para uma aula de 60 minutos</summary>
+<p><strong>10 min:</strong> slides 1–2 e discussão sobre entrada/processamento/saída. <strong>15 min:</strong> slides 3–5 e demonstração do primeiro programa, se o JDK já estiver instalado. <strong>15 min:</strong> slides 6–7 e exercícios em duplas. <strong>15 min:</strong> slides 8–9, objetos e comparação das regras. <strong>5 min:</strong> revisão e próximos passos. Se precisar instalar o JDK durante a aula, reserve tempo adicional ou faça a etapa antes.</p>
+</details>
+<p>Para rever toda a apresentação, use <strong>Anterior</strong>. Para imprimir ou salvar em PDF, use a opção de impressão do navegador; todos os slides serão incluídos.</p>
+</section>
+
+<nav class="controles" id="navegacao" aria-label="Controles dos slides" hidden>
+<button id="anterior" type="button">← Anterior</button>
+<button id="proximo" type="button">Próximo →</button>
+</nav>
+</main>
+<footer><p>Elaborado pelo Prof. Vagner Cordeiro · <a href="index.html">Voltar à trilha de Java</a></p></footer>
+<script>
+var slides = Array.from(document.querySelectorAll('.slide'));
+var indice = 0;
+var indicador = document.getElementById('indicador');
+var barra = document.getElementById('progresso-aula');
+var anterior = document.getElementById('anterior');
+var proximo = document.getElementById('proximo');
+
+function mostrarSlide(novoIndice, moverFoco) {
+  indice = novoIndice;
+  slides.forEach(function (slide, i) { slide.hidden = i !== indice; });
+  indicador.textContent = 'Slide ' + (indice + 1) + ' de ' + slides.length;
+  barra.value = indice + 1;
+  anterior.disabled = indice === 0;
+  proximo.disabled = indice === slides.length - 1;
+  if (moverFoco) slides[indice].querySelector('h2').focus();
+}
+anterior.addEventListener('click', function () { mostrarSlide(indice - 1, true); });
+proximo.addEventListener('click', function () { mostrarSlide(indice + 1, true); });
+
+document.querySelectorAll('.quiz').forEach(function (formulario) {
+  formulario.addEventListener('change', function () {
+    formulario.querySelector('.resultado').textContent = '';
+  });
+  formulario.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+    var escolhido = formulario.querySelector('input[name="resposta"]:checked');
+    var resultado = formulario.querySelector('.resultado');
+    if (!escolhido) {
+      resultado.textContent = 'Escolha uma resposta antes de conferir.';
+    } else {
+      resultado.textContent = escolhido.value === formulario.dataset.correta
+        ? formulario.dataset.acerto : formulario.dataset.erro;
+    }
+  });
+});
+
+var simuladorVariaveis = document.getElementById('simulador-variaveis');
+simuladorVariaveis.addEventListener('input', function () {
+  document.getElementById('resultado-variaveis').textContent = 'Valores alterados. Clique em calcular.';
+  document.getElementById('codigo-variaveis').textContent = '// Calcule para ver o código atualizado.';
+});
+simuladorVariaveis.addEventListener('submit', function (evento) {
+  evento.preventDefault();
+  var quantidade = document.getElementById('quantidade').valueAsNumber;
+  var preco = document.getElementById('preco').valueAsNumber;
+  var resultado = document.getElementById('resultado-variaveis');
+  var limite = 2147483647;
+  if (!Number.isInteger(quantidade) || !Number.isInteger(preco)
+      || quantidade < 0 || preco < 0 || quantidade > limite || preco > limite) {
+    resultado.textContent = 'Informe dois números inteiros de 0 a 2147483647.';
+    return;
+  }
+  var total = quantidade * preco;
+  if (total > limite) {
+    resultado.textContent = 'O total ultrapassa o limite de int. Escolha valores menores.';
+    return;
+  }
+  document.getElementById('codigo-variaveis').textContent =
+    'int quantidade = ' + quantidade + ';\nint precoCentavos = ' + preco
+    + ';\nint total = quantidade * precoCentavos;';
+  resultado.textContent = 'Total simulado: ' + total + ' centavos.';
+});
+
+var simuladorStrategy = document.getElementById('simulador-strategy');
+simuladorStrategy.addEventListener('change', function () {
+  document.getElementById('resultado-strategy').textContent = 'Regra alterada. Clique em aplicar.';
+});
+simuladorStrategy.addEventListener('submit', function (evento) {
+  evento.preventDefault();
+  var regra = this.querySelector('input[name="regra"]:checked');
+  var resultado = document.getElementById('resultado-strategy');
+  if (!regra) {
+    resultado.textContent = 'Escolha uma regra antes de aplicar.';
+    return;
+  }
+  var total = regra.value === 'fixo' ? 4200 : 5000;
+  resultado.textContent = 'Total simulado: ' + total + ' centavos.';
+});
+
+barra.max = slides.length;
+document.getElementById('progresso').hidden = false;
+document.getElementById('navegacao').hidden = false;
+mostrarSlide(0, false);
+</script>
+</body>
+</html>

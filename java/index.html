@@ -1,0 +1,400 @@
+<!-- Elaborado pelo Prof. Vagner Cordeiro -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java e padrões de projeto: do zero à prática</title>
+<style>
+* { box-sizing: border-box; }
+body { max-width: 1000px; margin: auto; padding: 1rem; font: 1rem/1.6 "Segoe UI", Arial, sans-serif; color: #17283a; background: #f5f8fc; }
+h1, h2, h3 { color: #064b80; line-height: 1.25; }
+section { margin: 2rem 0; padding: 1rem; background: white; border: 1px solid #d5e0eb; border-radius: .6rem; }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .75rem; margin: 1rem 0; }
+.atalhos div { background: white; border: 1px solid #d5e0eb; border-radius: .6rem; padding: .8rem; }
+.atalhos strong { display: block; color: #064b80; }
+nav a { display: inline-block; margin: .2rem .4rem .2rem 0; }
+pre { overflow-x: auto; padding: 1rem; background: #edf3fa; }
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+li { margin: .35rem 0; }
+.aviso { padding: .8rem; border-left: 4px solid #a35400; background: #fff3da; }
+.dica { padding: .8rem; border-left: 4px solid #14754a; background: #e9f8ef; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .5rem; border: 1px solid #bdcad7; text-align: left; vertical-align: top; }
+.tabela { overflow-x: auto; }
+a { color: #064b89; }
+a:focus-visible { outline: 3px solid #a35400; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<nav aria-label="Navegação da trilha"><a href="../index.html">← Página inicial</a> <a href="../mapa_curso.html">Mapa do curso</a> <a href="#exemplos">Exemplos executáveis</a> <a href="#concurso">Concurso</a> <a href="#projeto">Projeto</a></nav>
+<h1>Java e padrões de projeto: do zero à prática</h1>
+<p>Uma matéria para quem está começando a programar em Java e quer aprender a organizar soluções usadas no desenvolvimento de software. Não é necessário saber Java antes. Siga as aulas na ordem, execute os exemplos e resolva os exercícios.</p>
+<div class="dica"><strong>Não sabe por onde começar?</strong> Abra a <a href="comecar.html">primeira aula guiada com slides e atividades</a>. Ela mostra o caminho desde a instalação até o primeiro contato com padrões de projeto.</div>
+<div class="aviso"><strong>Ambiente:</strong> exemplos testáveis com JDK 21 ou superior, sem bibliotecas externas. As aulas também explicam diferenças de versões. O instalador geral do curso não instala Java: siga a aula 01. As simulações não enviam mensagens reais nem controlam equipamentos.</div>
+<div class="atalhos" aria-label="Etapas da matéria">
+<div><strong>1 · Preparar e começar</strong><a href="#aula01">01 Instalação</a> · <a href="#aula02">02 Primeiro programa</a></div>
+<div><strong>2 · Fundamentos</strong><a href="#aula03">03 Variáveis</a> · <a href="#aula04">04 Decisões e laços</a> · <a href="#aula05">05 Métodos</a></div>
+<div><strong>3 · Orientação a objetos</strong><a href="#aula06">06 POO</a> · <a href="#aula07">07 Interfaces</a> · <a href="#aula08">08 Coleções e erros</a></div>
+<div><strong>4 · Padrões e aplicação</strong><a href="#aula09">09 Padrões</a> · <a href="#aula10">10 Strategy</a> · <a href="#aula11">11 Fábricas</a> · <a href="#aula12">12 Observer</a> · <a href="#aula13">13 Comparação</a> · <a href="#aula14">14 Versões</a></div>
+<div><strong>5 · Aprofundamento prático</strong><a href="#aula15">15 Entrada</a> · <a href="#aula16">16 Coleções</a> · <a href="#aula17">17 Builder</a> · <a href="#aula18">18 Adapter</a> · <a href="#aula19">19 Factory Method</a> · <a href="#aula20">20 Comparator</a></div>
+</div>
+<p>Em cada aula: leia o objetivo, acompanhe o exemplo, tente prever a saída e resolva a atividade antes de conferir. <a href="#exemplos">Veja a lista de exemplos executáveis</a>.</p>
+
+<section id="aula01">
+<h2>Aula 01 — Instalar e verificar o Java</h2>
+<p><strong>Objetivo:</strong> preparar o computador e distinguir JDK, JVM e bytecode.</p>
+<p>O <strong>JDK</strong> é o kit de desenvolvimento, incluindo o compilador <code>javac</code> e o comando <code>java</code>. O compilador transforma arquivos <code>.java</code> em bytecode <code>.class</code>; a <strong>JVM</strong> executa esse bytecode. Um JDK adequado é necessário para compilar estes exemplos. Diferentes fornecedores distribuem builds do OpenJDK: confira licença, suporte e plataforma antes de escolher.</p>
+<ol>
+<li>Acesse <a href="https://adoptium.net/temurin/releases/">Eclipse Temurin</a>, escolha um JDK 21 ou 25 LTS para Windows e para a arquitetura do computador; baixe e execute o instalador. Siga suas instruções e habilite a configuração do PATH se oferecida. Outra distribuição compatível também serve.</li>
+<li>Feche e reabra o VS Code e o PowerShell. No menu do VS Code, abra a pasta do curso por <strong>Arquivo → Abrir Pasta</strong>; abra o terminal em <strong>Terminal → Novo Terminal</strong>.</li>
+<li>Digite os dois comandos abaixo. Devem mostrar versões; para esta trilha, use 21 ou superior e verifique se ambos apontam para instalações compatíveis.</li>
+</ol>
+<pre><code>java -version
+javac -version</code></pre>
+<p>Se o comando não for reconhecido, confirme que instalou um <strong>JDK</strong>, reabra o terminal e verifique a opção de PATH do instalador. No PowerShell, <code>Get-Command java,javac</code> mostra os executáveis encontrados; se as versões divergirem, ajuste a instalação/PATH ou consulte o suporte da distribuição. Uma instalação do JDK pode ser usada para todos os exemplos.</p>
+<p><strong>Opcional no VS Code:</strong> instale a extensão “Extension Pack for Java” da Microsoft; ela oferece recursos de edição e execução. A execução pelo terminal abaixo não depende dela.</p>
+<p><strong>Confira:</strong> qual ferramenta compila e qual executa? Resposta: <code>javac</code> compila; <code>java</code> inicia a JVM para executar.</p>
+</section>
+
+<section id="aula02">
+<h2>Aula 02 — Primeiro programa, passo a passo</h2>
+<p><strong>Objetivo:</strong> compilar, executar e explicar um programa completo. Abra <a href="exemplos/OlaMundo.java">OlaMundo.java</a>:</p>
+<pre><code>public class OlaMundo {
+    public static void main(String[] args) {
+        System.out.println("Ola, mundo!");
+    }
+}</code></pre>
+<ol>
+<li>No terminal PowerShell, estando na <strong>raiz do curso</strong>, entre na pasta de exemplos: <code>cd .\java\exemplos</code>.</li>
+<li>Compile com <code>javac OlaMundo.java</code>. Se não houver erros, será gerado <code>OlaMundo.class</code>.</li>
+<li>Execute <code>java OlaMundo</code>, sem <code>.class</code>. A saída esperada é <code>Ola, mundo!</code>.</li>
+<li>Altere a mensagem, salve, compile novamente e execute. Para retornar à raiz use <code>cd ..\..</code>.</li>
+</ol>
+<p><code>class</code> declara uma classe; seu nome público deve corresponder ao nome do arquivo. <code>main</code> é o ponto de entrada deste formato tradicional; <code>String[] args</code> recebe argumentos. <code>System.out.println</code> escreve uma linha. Chaves delimitam blocos e ponto e vírgula encerra uma instrução.</p>
+<p>Se aparecer “file not found”, confira a pasta com <code>Get-Location</code> e <code>Get-ChildItem</code>. Se aparecer “Could not find or load main class”, execute na pasta do arquivo compilado e confira maiúsculas/minúsculas e o nome sem extensão. Erros de compilação indicam linha e descrição: corrija e compile de novo.</p>
+<div class="dica"><strong>Atividade:</strong> imprima seu nome em outra linha. Por que executar sem recompilar pode mostrar a mensagem antiga? Porque o <code>.class</code> anterior ainda existe.</div>
+</section>
+
+<section id="aula03">
+<h2>Aula 03 — Variáveis, tipos e operadores</h2>
+<p><strong>Objetivo:</strong> guardar dados e calcular. Uma variável tem tipo, nome e valor. Java diferencia maiúsculas e minúsculas.</p>
+<pre><code>int quantidade = 3;           // inteiro
+double preco = 10.0;          // ponto flutuante
+boolean disponivel = true;     // verdadeiro ou falso
+char categoria = 'A';         // um caractere UTF-16
+String produto = "Sensor";    // texto: referência a objeto
+double total = quantidade * preco;
+System.out.println(produto + ": " + total);</code></pre>
+<p>Primitivos incluem <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>char</code> e <code>boolean</code>. <code>String</code> é uma classe. Operadores aritméticos incluem <code>+ - * / %</code>; comparações incluem <code>== != &lt; &gt; &lt;= &gt;=</code>; lógicos incluem <code>&amp;&amp; || !</code>.</p>
+<p>Divisão de inteiros descarta a parte fracionária: <code>5 / 2</code> resulta em <code>2</code>, enquanto <code>5.0 / 2</code> resulta em <code>2.5</code>. <code>double</code> pode ter imprecisão binária; para dinheiro, use inteiros em centavos ou <code>BigDecimal</code> com regras de arredondamento.</p>
+<p><strong>Pratique:</strong> estude <a href="exemplos/Fundamentos.java">Fundamentos.java</a>, compile e execute como na aula 02, trocando o nome do arquivo e da classe. Altere quantidade e preço e calcule o resultado antes de executar.</p>
+</section>
+
+<section id="aula04">
+<h2>Aula 04 — Decisões e repetição</h2>
+<p><strong>Objetivo:</strong> escolher caminhos e repetir tarefas. Em <code>Fundamentos.java</code>, o <code>if/else</code> escolhe uma mensagem conforme o total e o <code>for</code> percorre os itens.</p>
+<pre><code>if (total &gt;= 30.0) {
+    System.out.println("Pedido a partir de R$ 30");
+} else {
+    System.out.println("Pedido abaixo de R$ 30");
+}
+for (int numero = 1; numero &lt;= quantidade; numero++) {
+    System.out.println("Separando item " + numero);
+}</code></pre>
+<p>O <code>while</code> repete enquanto a condição é verdadeira; garanta que o estado avance para não criar um laço infinito. <code>switch</code> permite selecionar alternativas por valor. <code>break</code> interrompe o laço ou um caso de switch tradicional.</p>
+<p><strong>Exercício:</strong> com quantidade 3 e preço 10, quantos itens são separados? Altere para 2 e confira também a mensagem do <code>else</code>. Resposta: inicialmente 3; depois 2 e pedido abaixo de R$ 30.</p>
+</section>
+
+<section id="aula05">
+<h2>Aula 05 — Métodos e organização</h2>
+<p><strong>Objetivo:</strong> dividir uma tarefa em partes com nomes. Um método pode receber parâmetros e retornar um resultado; <code>void</code> indica que não retorna valor. Coloque o método dentro de uma classe:</p>
+<pre><code>static int calcularTotal(int quantidade, int precoCentavos) {
+    return quantidade * precoCentavos;
+}</code></pre>
+<p>Dentro de <code>main</code>, chame <code>System.out.println(calcularTotal(3, 1000));</code>: saída <code>3000</code>. Parâmetros recebem os valores informados na chamada; <code>return</code> devolve o resultado. O método é <code>static</code> para ser chamado diretamente por este <code>main</code>, sem objeto.</p>
+<p><strong>Exercício:</strong> acrescente o método a uma cópia de <code>OlaMundo.java</code> e teste quantidade 0 e 3. Que resultado espera? 0 e 3000 centavos.</p>
+</section>
+
+<section id="aula06">
+<h2>Aula 06 — Orientação a objetos na prática</h2>
+<p><strong>Objetivo:</strong> reconhecer classe, objeto, atributo, construtor e encapsulamento. Uma classe descreve comportamento e estado; <code>new</code> cria um objeto. Um construtor inicializa o objeto e não declara tipo de retorno.</p>
+<pre><code>class Produto {
+    private final String nome;
+    private int estoque;
+    Produto(String nome, int estoque) {
+        if (estoque &lt; 0) throw new IllegalArgumentException("Estoque negativo");
+        this.nome = nome;
+        this.estoque = estoque;
+    }
+    void adicionar(int quantidade) {
+        if (quantidade &lt; 0) throw new IllegalArgumentException("Quantidade negativa");
+        estoque += quantidade;
+    }
+    int consultarEstoque() { return estoque; }
+}</code></pre>
+<p>Dentro de um <code>main</code>: <code>Produto p = new Produto("Sensor", 2); p.adicionar(3); System.out.println(p.consultarEstoque());</code> imprime 5. <code>private</code> protege o estado de acesso direto; métodos controlam como alterá-lo. <code>final</code> impede reatribuir o campo <code>nome</code>. Em um sistema real também seria preciso tratar limites e outras regras.</p>
+<p><strong>Quatro ideias:</strong> encapsulamento protege regras; abstração destaca o essencial; herança especializa um tipo; polimorfismo permite usar implementações diferentes por um mesmo contrato. Prefira composição quando uma relação “tem um” fizer mais sentido que “é um”.</p>
+<p><strong>Exemplo completo:</strong> na pasta <code>java\exemplos</code>, compile <a href="exemplos/EstoqueProdutos.java">EstoqueProdutos.java</a> com <code>javac EstoqueProdutos.java</code> e execute <code>java EstoqueProdutos</code>. A saída é <code>Sensor: 5</code>. O arquivo acrescenta um acesso ao nome e usa <code>Math.addExact</code> para sinalizar estouro na soma, em vez de aceitar um resultado incorreto.</p>
+<p><strong>Exercício:</strong> tente adicionar -1 e explique por que o construtor/método rejeita o valor em vez de aceitar estoque inválido.</p>
+</section>
+
+<section id="aula07">
+<h2>Aula 07 — Interfaces, herança e polimorfismo</h2>
+<p><strong>Objetivo:</strong> separar o que se espera de como é feito. Uma interface descreve um contrato; classes que a implementam fornecem os métodos exigidos.</p>
+<pre><code>interface MeioDeEntrega {
+    void entregar();
+}
+class EntregaBalcao implements MeioDeEntrega {
+    public void entregar() { System.out.println("Retirar no balcao"); }
+}</code></pre>
+<p><code>MeioDeEntrega entrega = new EntregaBalcao(); entrega.entregar();</code> usa o contrato, mas executa a implementação do objeto. Outra classe pode implementar a mesma interface para entrega em domicílio. Polimorfismo permite trocar a implementação sem mudar o código que só depende do contrato.</p>
+<p>Uma classe usa <code>extends</code> para herdar de outra classe, mas só pode estender diretamente uma classe; pode implementar várias interfaces. Interfaces modernas também podem ter métodos <code>default</code> e <code>static</code>; não são apenas uma lista de métodos sem corpo.</p>
+<p><strong>Exemplo completo:</strong> em <a href="exemplos/EntregaPolimorfismo.java">EntregaPolimorfismo.java</a>, o mesmo método recebe entregas no balcão e em domicílio. Na pasta <code>java\exemplos</code>, execute <code>javac EntregaPolimorfismo.java</code> e <code>java EntregaPolimorfismo</code>. A saída mostra <code>Retirar no balcao</code> e depois <code>Entregar no domicilio</code>.</p>
+<p><strong>Exercício:</strong> crie outra implementação de <code>MeioDeEntrega</code> e passe um objeto dela ao método <code>realizarEntrega</code>, sem alterar esse método.</p>
+</section>
+
+<section id="aula08">
+<h2>Aula 08 — Coleções, exceções e testes</h2>
+<p><strong>Objetivo:</strong> armazenar vários dados e lidar com falhas sem escondê-las.</p>
+<pre><code>import java.util.ArrayList;
+import java.util.List;
+// Dentro de main:
+List&lt;String&gt; itens = new ArrayList&lt;&gt;();
+itens.add("Sensor");
+itens.add("Cabo");
+for (String item : itens) {
+    System.out.println(item);
+}</code></pre>
+<p><code>List</code> mantém ordem e permite duplicatas; <code>Set</code> não permite elementos duplicados conforme suas regras de igualdade; <code>Map</code> associa chaves a valores. Consulte a implementação antes de depender da ordem. Generics como <code>List&lt;String&gt;</code> restringem tipos em tempo de compilação.</p>
+<p>Exceções sinalizam problemas: <code>IllegalArgumentException</code> é não verificada (<em>unchecked</em>); algumas exceções verificadas (<em>checked</em>) precisam ser capturadas ou declaradas. Capture apenas quando souber tratar, preserve o contexto e não ignore o erro. Não use exceções para esconder entradas inválidas.</p>
+<p><strong>Teste manual:</strong> anote entrada, resultado esperado e resultado observado. Teste o caso normal, zero e valores inválidos. Depois, em projetos maiores, automatize com ferramentas como JUnit e use Maven ou Gradle para dependências e compilação.</p>
+<p><strong>Exercício:</strong> acrescente outro item à lista. O que muda se usar um conjunto? A duplicação deixa de ser permitida, mas a ordem depende da implementação.</p>
+</section>
+
+<section id="aula09">
+<h2>Aula 09 — O que são padrões de projeto?</h2>
+<p><strong>Objetivo:</strong> identificar problema, solução e consequências. Padrões de projeto são soluções recorrentes e adaptáveis para problemas de organização de software; não são bibliotecas prontas nem substituem entender os requisitos.</p>
+<p>O catálogo GoF descreve 23 padrões, agrupados em <strong>criacionais</strong> (criação de objetos), <strong>estruturais</strong> (composição) e <strong>comportamentais</strong> (interação e responsabilidades). Exemplos: Factory Method e Builder; Adapter e Decorator; Strategy e Observer, respectivamente.</p>
+<p>Antes de aplicar, pergunte: o que varia? Que acoplamento existe? Uma solução simples já basta? Qual será o custo de mais classes e testes? Princípios como responsabilidade única, composição e inversão de dependência ajudam, mas não obrigam a aplicar padrões em todo lugar.</p>
+<p><strong>Exercício:</strong> um pedido muda de regra de desconto conforme a campanha; a criação de cada pedido deveria conter vários <code>if</code> iguais? A próxima aula mostra uma alternativa, não a única solução.</p>
+</section>
+
+<section id="aula10">
+<h2>Aula 10 — Strategy: trocar uma regra</h2>
+<p><strong>Problema:</strong> uma loja precisa calcular pedidos com regras de desconto diferentes. <strong>Solução:</strong> representar a regra por um contrato e passar uma implementação para o pedido. O pedido delega o cálculo; ele não precisa conhecer cada regra concreta.</p>
+<ol>
+<li>Entre em <code>java\exemplos</code> a partir da raiz: <code>cd .\java\exemplos</code>.</li>
+<li>Leia <a href="exemplos/LojaStrategy.java">LojaStrategy.java</a>. <code>Desconto</code> é a estratégia; <code>SemDesconto</code> e <code>DescontoFixo</code> são alternativas; <code>Pedido</code> recebe uma delas no construtor.</li>
+<li>Execute <code>javac LojaStrategy.java</code> e <code>java LojaStrategy</code>. A saída deve indicar 5000 e 4200 centavos.</li>
+<li>Teste um desconto maior que o pedido: o total não deve ficar negativo. Teste um desconto negativo: o construtor lança erro.</li>
+</ol>
+<p><strong>Na prática:</strong> regras de frete, cálculo de tarifa ou ordenação podem variar conforme contexto. O código usa composição e injeção pelo construtor, sem precisar de framework. Para regras simples e estáveis, um <code>if</code> pode ser mais fácil de manter.</p>
+<p><strong>Exercício:</strong> implemente outra regra fixa e passe-a a um pedido. Confira normal, zero e desconto maior que o valor. Para percentuais reais, defina arredondamento e evite estouro aritmético.</p>
+</section>
+
+<section id="aula11">
+<h2>Aula 11 — Fábricas e criação de objetos</h2>
+<p><strong>Problema:</strong> escolher uma implementação de notificação sem espalhar decisões de construção. Em <a href="exemplos/NotificacoesFactory.java">NotificacoesFactory.java</a>, a fábrica centraliza a escolha por canal e devolve a interface <code>Notificacao</code>.</p>
+<ol>
+<li>Na pasta <code>java\exemplos</code>, execute <code>javac NotificacoesFactory.java</code> e <code>java NotificacoesFactory</code>.</li>
+<li>Confira as duas linhas: <code>EMAIL simulado: Pedido recebido</code> e <code>SMS simulado: Pedido enviado</code>.</li>
+<li>Adicione um canal inválido na chamada: deve ocorrer <code>IllegalArgumentException</code>, não um envio silencioso. Restaure o código depois do teste.</li>
+</ol>
+<p><strong>Importante:</strong> esta é uma <em>fábrica simples</em> com método estático; não é uma implementação do padrão GoF <strong>Factory Method</strong>. No Factory Method, uma classe criadora declara um método de criação que subclasses podem especializar. Já Abstract Factory agrupa a criação de famílias relacionadas. Uma fábrica central pode precisar ser modificada ao adicionar canais; o benefício depende do contexto.</p>
+<p>Para comparar com uma implementação de Factory Method, avance para a <a href="#aula19">aula 19</a>.</p>
+<p><strong>Na prática:</strong> provedores de e-mail e SMS reais exigiriam integração, credenciais protegidas, tratamento de falhas e testes. Aqui não há envio nem acesso à rede.</p>
+</section>
+
+<section id="aula12">
+<h2>Aula 12 — Observer: reagir a mudanças</h2>
+<p><strong>Problema:</strong> um sensor simulado muda de temperatura e mais de um componente precisa reagir. No Observer, interessados se inscrevem para receber uma notificação do objeto observado, em vez de o sensor conhecer cada painel ou registro.</p>
+<ol>
+<li>Leia <a href="exemplos/SensorObserver.java">SensorObserver.java</a>, que utiliza <code>PropertyChangeSupport</code> da biblioteca padrão Java.</li>
+<li>Na pasta <code>java\exemplos</code>, execute <code>javac SensorObserver.java</code> e <code>java SensorObserver</code>. As quatro linhas mostram painel e registro para mudanças 0 → 25 e 25 → 30.</li>
+<li>Acrescente outro ouvinte e compare. Repetir a mesma temperatura não gera evento neste exemplo, pois a biblioteca suprime a notificação quando os valores antigo e novo são iguais.</li>
+</ol>
+<p><strong>Na prática:</strong> interfaces gráficas, eventos de domínio e monitoramento podem usar observadores. Neste exemplo os ouvintes são chamados de forma síncrona; um processamento lento ou falha pode afetar o emissor. Isso não é uma fila distribuída nem garante persistência ou entrega após falhas. Em aplicações reais considere ciclo de vida, remoção de ouvintes, concorrência e tratamento de erros.</p>
+<p><strong>Exercício:</strong> adicione um ouvinte que avisa quando a temperatura atingir 30. Compare a saída para 25, 30 e 30 novamente.</p>
+</section>
+
+<section id="aula13">
+<h2>Aula 13 — Comparando outros padrões</h2>
+<div class="tabela"><table>
+<thead><tr><th>Padrão</th><th>Problema e exemplo</th><th>Limite ou cuidado</th></tr></thead>
+<tbody>
+<tr><td>Builder</td><td>Construir objeto com várias opções nomeadas, evitando construtores longos; por exemplo, montar uma requisição HTTP.</td><td>Para dois campos simples pode acrescentar complexidade desnecessária.</td></tr>
+<tr><td>Adapter</td><td>Traduzir a interface de uma API existente para o contrato esperado pelo sistema; por exemplo, integrar um provedor legado.</td><td>Traduções podem perder informação: defina falhas e unidades.</td></tr>
+<tr><td>Decorator</td><td>Envolver um objeto mantendo seu contrato e acrescentar comportamento, como buffers em fluxos de entrada/saída.</td><td>Muitas camadas podem dificultar a investigação de erros.</td></tr>
+<tr><td>Singleton</td><td>Controlar uma única instância por contexto de carregamento de classe; por exemplo, recurso compartilhado controlado.</td><td>Estado global dificulta testes e concorrência; avalie injeção de dependência. Não garante uma instância em vários processos.</td></tr>
+</tbody></table></div>
+<p><strong>Exercício:</strong> identificar os padrões: (a) traduzir interface antiga; (b) escolher regra de desconto; (c) avisar vários interessados. Respostas: Adapter, Strategy e Observer.</p>
+</section>
+
+<section id="aula14">
+<h2>Aula 14 — Versões, práticas atuais e comparações</h2>
+<p><strong>Referências consultadas em dezembro de 2026.</strong> LTS indica suporte de longo prazo oferecido por fornecedores; prazos, atualizações e licenças variam conforme distribuição e contrato. Não confunda versão da linguagem, versão do JDK e suporte de um fornecedor.</p>
+<div class="tabela"><table>
+<thead><tr><th>Versão</th><th>Exemplos de recursos e contexto</th></tr></thead>
+<tbody>
+<tr><td>Java 8 (LTS)</td><td>Lambdas, Streams, <code>Optional</code> e nova API de datas. Ainda aparece em sistemas legados e editais.</td></tr>
+<tr><td>Java 11 (LTS)</td><td>Cliente HTTP padronizado e execução de arquivo-fonte único com <code>java Arquivo.java</code>.</td></tr>
+<tr><td>Java 17 (LTS)</td><td>Inclui records e classes sealed, recursos finalizados em versões anteriores ou nesta. Útil em sistemas que ainda têm essa base.</td></tr>
+<tr><td>Java 21 (LTS)</td><td>Virtual threads e pattern matching para switch finalizados; adequado como base compatível para os exemplos desta trilha.</td></tr>
+<tr><td>Java 25 (LTS)</td><td>Inclui arquivos-fonte compactos e métodos main de instância finalizados. Aqui mantemos a forma tradicional por compatibilidade e clareza.</td></tr>
+</tbody></table></div>
+<p>Releases não LTS também existem e introduzem recursos antes de chegarem a uma LTS. Recursos <em>preview</em> podem mudar e exigem configuração específica; não os trate como permanentes. Consulte o edital ou a versão do projeto antes de usar uma sintaxe mais nova.</p>
+<p><strong>Como se trabalha hoje:</strong> projetos costumam organizar código em pacotes, automatizar compilação e testes com Maven ou Gradle, usar Git e integração contínua, revisar dependências e suas licenças e monitorar aplicações. Frameworks como Spring podem gerenciar componentes e injeção de dependências, mas não são necessários para aprender Strategy. Uma aplicação real deve validar entrada, proteger segredos e registrar erros sem expor dados sensíveis.</p>
+<p><strong>Java e outras linguagens:</strong> Java usa tipagem estática e bytecode na JVM; Python geralmente permite tipos dinâmicos e possui ecossistema diferente; C/C++ geralmente compilam para código nativo. São modelos com exceções e implementações variadas: escolha conforme problema, equipe, bibliotecas e ambiente.</p>
+<p>Fontes oficiais para atualizar a aula: <a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html">roadmap de suporte Oracle</a>, <a href="https://openjdk.org/projects/jdk/21/">JDK 21</a>, <a href="https://openjdk.org/projects/jdk/25/">JDK 25</a>, <a href="https://dev.java/learn/">tutorial Dev.java</a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/">API Java 21</a>.</p>
+</section>
+
+<section id="aula15">
+<h2>Aula 15 — Entrada de dados com Scanner</h2>
+<p><strong>Objetivo:</strong> ler valores do teclado, validar a entrada e calcular um resultado. Até agora os valores estavam escritos no programa; com <code>Scanner</code>, o usuário informa os dados durante a execução.</p>
+<p>Abra <a href="exemplos/EntradaPedido.java">EntradaPedido.java</a>. <code>Scanner(System.in)</code> lê a entrada padrão; <code>hasNextInt()</code> verifica se o próximo dado pode ser lido como <code>int</code> e <code>nextInt()</code> o consome. O método <code>lerNaoNegativo</code> é chamado duas vezes, evitando repetir a validação.</p>
+<ol>
+<li>Com o JDK instalado, abra o terminal na raiz do curso e entre na pasta de exemplos: <code>cd .\java\exemplos</code>.</li>
+<li>Compile e execute: <code>javac EntradaPedido.java</code> e depois <code>java EntradaPedido</code>.</li>
+<li>Digite <code>3</code> e pressione Enter; depois digite <code>1500</code> e pressione Enter. O programa mostra <code>Total: 4500 centavos</code>, ou R$ 45,00.</li>
+<li>Repita com quantidade 0 e preço 1500: o total deve ser 0. Experimente uma quantidade negativa ou texto: a execução falha com mensagem, em vez de calcular um total inválido.</li>
+</ol>
+<p>A quantidade e o preço são inteiros não negativos; o preço está em centavos. <code>Math.multiplyExact</code> lança <code>ArithmeticException</code> se o resultado não couber em <code>int</code>, em vez de permitir estouro silencioso. O <code>try</code> com recursos fecha o Scanner ao fim do programa; fechar um Scanner sobre <code>System.in</code> também fecha essa entrada, por isso não o feche no meio de uma aplicação que ainda precise dela.</p>
+<p><strong>Exercício:</strong> preveja o resultado de quantidade 2 e preço 750. Em seguida, teste uma entrada que não seja número. Por que o programa não mostra um total?</p>
+<details><summary>Conferir resposta</summary><p>O total é 1500 centavos. Uma entrada inválida provoca <code>IllegalArgumentException</code> antes da multiplicação. O exemplo encerra com erro e exibe a mensagem e o rastreamento da exceção.</p></details>
+</section>
+
+<section id="aula16">
+<h2>Aula 16 — Coleções e composição: pedido com itens</h2>
+<p><strong>Objetivo:</strong> relacionar objetos em uma lista e calcular um total. Uma loja pode vender vários itens em um pedido. Em <a href="exemplos/ColecoesPedido.java">ColecoesPedido.java</a>, um <code>PedidoComItens</code> <em>tem</em> uma lista de <code>ItemDoPedido</code>; isso é composição, não herança.</p>
+<ol>
+<li>Na pasta <code>java\exemplos</code>, compile <code>javac ColecoesPedido.java</code> e execute <code>java ColecoesPedido</code>.</li>
+<li>Confira os subtotais: dois sensores de 1500 centavos somam 3000; um cabo de 500 soma 500. O total esperado é 3500 centavos.</li>
+<li>Observe o <code>for</code> em <code>total()</code>: começa em zero, percorre cada item e acrescenta seu subtotal. Um pedido sem itens tem total zero.</li>
+<li>O construtor rejeita nome vazio e valores negativos; <code>Math.multiplyExact</code> e <code>Math.addExact</code> sinalizam estouro. <code>Objects.requireNonNull</code> rejeita um item nulo.</li>
+</ol>
+<p>O campo é declarado pela interface <code>List</code>, mas o objeto criado é um <code>ArrayList</code>. A lista é privada: o código externo usa <code>adicionar</code> em vez de manipular diretamente a coleção.</p>
+<p><strong>Exercício:</strong> acrescente três LEDs de 200 centavos. Qual será o total? Depois crie um pedido sem itens e confira seu total.</p>
+<details><summary>Conferir resposta</summary><p>Os LEDs acrescentam 600 centavos: o total passa a 4100. Um pedido vazio retorna 0. Valores incompatíveis ou estouro não devem produzir um total aparentemente válido.</p></details>
+</section>
+
+<section id="aula17">
+<h2>Aula 17 — Builder: construir por etapas</h2>
+<p><strong>Problema:</strong> um pedido pode ter nome de cliente e opções como entrega e observação. Um construtor com muitas opções pode ficar difícil de ler. O Builder reúne as escolhas antes de criar o objeto.</p>
+<p><strong>Exemplo:</strong> <a href="exemplos/PedidoBuilder.java">PedidoBuilder.java</a> contém <code>PedidoConfigurado</code> e seu <code>Builder</code>. O cliente é obrigatório; a entrega padrão é <code>balcao</code> e a observação padrão é <code>nenhuma</code>. Cada método de opção retorna o próprio Builder para permitir encadeamento:</p>
+<pre><code>PedidoConfigurado pedido = new PedidoConfigurado.Builder("Ana")
+    .entrega("domicilio")
+    .observacao("Entregar pela manha")
+    .construir();</code></pre>
+<ol>
+<li>Na pasta de exemplos, execute <code>javac PedidoBuilder.java</code> e <code>java PedidoBuilder</code>.</li>
+<li>Confira: <code>Cliente: Ana; entrega: domicilio; observacao: Entregar pela manha</code>.</li>
+<li>Retire as duas chamadas opcionais e execute novamente: o resultado deve usar <code>balcao</code> e <code>nenhuma</code>. Experimente cliente vazio e entrega desconhecida: ambos são rejeitados.</li>
+</ol>
+<p>Depois de construído, o pedido guarda seus próprios campos <code>final</code>; mudar o Builder posteriormente não altera esse pedido. Este é um Builder fluente comum em Java, sem uma classe diretora separada como em algumas apresentações do GoF. A biblioteca fornece exemplos de construção encadeada, como <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html"><code>HttpRequest.Builder</code></a>; usá-lo não implica enviar uma requisição.</p>
+<p><strong>Quando usar:</strong> objetos com várias opções ou regras claras de construção. <strong>Custo:</strong> mais código; para poucos campos um construtor ou record pode ser suficiente.</p>
+<details><summary>Exercício e resposta</summary><p><strong>Desafio:</strong> crie um pedido para Bia, sem opções. <strong>Uma solução:</strong> <code>new PedidoConfigurado.Builder("Bia").construir()</code>; entrega e observação terão os valores padrão.</p></details>
+</section>
+
+<section id="aula18">
+<h2>Aula 18 — Adapter: integrar interfaces diferentes</h2>
+<p><strong>Problema:</strong> um programa espera temperatura em Celsius, mas um sensor fictício fornece Fahrenheit. Não é necessário alterar a interface existente: um adaptador traduz a chamada e a unidade.</p>
+<p>Em <a href="exemplos/SensorAdapter.java">SensorAdapter.java</a>, <code>LeituraTemperatura</code> é o contrato esperado; <code>SensorFahrenheit</code> representa uma API legada simulada; <code>AdaptadorCelsius</code> recebe o sensor e implementa o contrato. Esse é um adaptador por composição.</p>
+<ol>
+<li>Na pasta de exemplos, execute <code>javac SensorAdapter.java</code> e <code>java SensorAdapter</code>. A saída é <code>Leitura: 25.0 C</code>.</li>
+<li>A conversão é <code>(F - 32) × 5 / 9</code>: para 77 °F, 45 × 5 / 9 = 25 °C. Altere para 32 °F e confira 0,0 °C.</li>
+<li>Identifique o ponto de tradução em <code>lerCelsius()</code>. O código que recebe <code>LeituraTemperatura</code> não precisa chamar o método em Fahrenheit diretamente.</li>
+</ol>
+<p><strong>Na prática:</strong> um adaptador pode integrar um serviço antigo, biblioteca externa ou dispositivo com contrato diferente. Este é apenas um cálculo local: não lê um sensor físico nem valida faixas de operação. Em projetos reais documente unidades, precisão, erros e limites da integração.</p>
+<details><summary>Exercício e resposta</summary><p><strong>Desafio:</strong> qual é a saída para 212 °F? <strong>Resposta:</strong> <code>Leitura: 100.0 C</code>. A diferença para Strategy é a intenção: Adapter traduz uma interface existente; Strategy permite trocar um algoritmo por outro sob o mesmo contrato.</p></details>
+</section>
+
+<section id="aula19">
+<h2>Aula 19 — Factory Method: subclasses especializam a criação</h2>
+<p><strong>Objetivo:</strong> distinguir o padrão Factory Method GoF da fábrica simples da aula 11. Em <a href="exemplos/AvisoFactoryMethod.java">AvisoFactoryMethod.java</a>, <code>CriadorAviso</code> define o fluxo <code>avisar</code>, que usa o método de criação <code>criarMensagem()</code>. As subclasses especializam esse método e retornam produtos que implementam <code>MensagemAviso</code>.</p>
+<ol>
+<li>Na pasta de exemplos, execute <code>javac AvisoFactoryMethod.java</code> e <code>java AvisoFactoryMethod</code>.</li>
+<li>Confira as linhas <code>Email simulado: Pedido recebido</code> e <code>SMS simulado: Pedido enviado</code>. Nenhuma mensagem real é enviada.</li>
+<li>Compare com <a href="#aula11">a aula 11</a>: lá um método estático escolhe o produto por uma string; aqui cada subclasse criadora define qual produto criar. O fluxo compartilhado usa a interface do produto.</li>
+<li>Observe que o código que inicia o programa ainda escolhe qual criador instanciar. O padrão não elimina toda escolha nem exige um framework.</li>
+</ol>
+<p><strong>Quando usar:</strong> quando o fluxo geral deve permanecer comum, mas a criação de um produto varia entre especializações. <strong>Custo:</strong> mais tipos e indireção; uma fábrica simples pode bastar.</p>
+<details><summary>Exercício e resposta</summary><p><strong>Desafio:</strong> para incluir um canal de painel simulado, quais peças faltam? <strong>Resposta:</strong> uma implementação de <code>MensagemAviso</code> e uma subclasse de <code>CriadorAviso</code> que a crie; o código que configura o canal deve escolher esse criador. Mantenha os testes do fluxo.</p></details>
+</section>
+
+<section id="aula20">
+<h2>Aula 20 — Strategy na biblioteca Java: Comparator</h2>
+<p><strong>Objetivo:</strong> reconhecer uma ideia de padrão em uma API real. Um <code>Comparator</code> descreve como comparar dois elementos; a mesma lista pode ser ordenada por critérios diferentes. Esse uso aplica a ideia de Strategy, mesmo que a API não precise usar esse nome.</p>
+<ol>
+<li>Leia <a href="exemplos/OrdenacaoStrategy.java">OrdenacaoStrategy.java</a>. Na pasta de exemplos, execute <code>javac OrdenacaoStrategy.java</code> e <code>java OrdenacaoStrategy</code>.</li>
+<li>A primeira saída é <code>Alfabetica: [cabo, led, sensor]</code>. A segunda é <code>Tamanho: [led, cabo, sensor]</code>.</li>
+<li><code>Comparator.comparingInt(String::length)</code> compara tamanhos; <code>thenComparing</code> usa a ordem natural para desempatar. <code>sort</code> modifica a lista: por isso o exemplo usa <code>ArrayList</code> mutável, criado a partir de <code>List.of</code>.</li>
+</ol>
+<p><strong>Na prática:</strong> ordenar produtos por nome, preço ou data permite trocar o critério sem reescrever o mecanismo de ordenação. Nomes com acentos, maiúsculas e idiomas diferentes podem exigir <code>Collator</code> e uma locale adequada; a ordem natural não é uma ordenação linguística completa.</p>
+<details><summary>Exercício e resposta</summary><p><strong>Desafio:</strong> acrescente <code>"fio"</code> à lista inicial. Na ordenação por tamanho, qual vem antes: <code>fio</code> ou <code>led</code>? <strong>Resposta:</strong> os dois têm três caracteres; o desempate por ordem natural coloca <code>fio</code> antes de <code>led</code>.</p></details>
+<p>Referências: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Scanner.html">Scanner</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html">List</a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html">Comparator</a>.</p>
+</section>
+
+<section id="concurso">
+<h2>Revisão para concursos — o que priorizar</h2>
+<p>Não há frequência universal: depende da banca, do cargo e do edital. Use esta lista como roteiro de revisão e confirme os tópicos e a versão exigidos nas provas anteriores da banca escolhida.</p>
+<ol>
+<li><strong>Tipos e operadores:</strong> primitivos versus referências, promoção numérica, divisão inteira, precedência e curto-circuito de <code>&amp;&amp;</code>/<code>||</code>.</li>
+<li><strong>POO:</strong> encapsulamento, construtores, herança, interfaces, classes abstratas, polimorfismo, sobrescrita versus sobrecarga, <code>static</code>, <code>final</code> e visibilidade.</li>
+<li><strong>Strings e objetos:</strong> <code>==</code> compara referências de objetos; <code>equals</code> compara conforme implementação. <code>String</code> é imutável; relacione <code>equals</code> e <code>hashCode</code>.</li>
+<li><strong>Bibliotecas:</strong> coleções e generics, exceções verificadas e não verificadas, <code>try/catch/finally</code>, datas, lambdas e Streams conforme a versão do edital.</li>
+<li><strong>Padrões:</strong> classificar criacionais/estruturais/comportamentais e identificar a intenção de Strategy, Observer, Factory Method, Builder, Adapter e Decorator.</li>
+</ol>
+<h3>Questões rápidas com gabarito comentado</h3>
+<ol>
+<li><code>int x = 5 / 2;</code> resulta em 2 ou 2,5? <strong>2:</strong> os operandos são inteiros.</li>
+<li><code>new String("oi") == new String("oi")</code> é verdadeiro? <strong>Não:</strong> são referências para objetos distintos. <code>equals</code> compara o conteúdo de <code>String</code>.</li>
+<li>Strategy pertence a qual categoria? <strong>Comportamental:</strong> encapsula alternativas de algoritmo.</li>
+<li>Uma interface Java nunca pode ter métodos com implementação? <strong>Falso:</strong> pode ter métodos <code>default</code> e <code>static</code>, por exemplo.</li>
+<li>Todo erro de entrada deve ser ignorado com <code>catch</code> vazio? <strong>Não:</strong> trate de modo explícito ou propague para quem puder tratar.</li>
+<li>Adapter e Strategy têm a mesma intenção? <strong>Não:</strong> Adapter traduz uma interface; Strategy permite variar o algoritmo.</li>
+<li>Um método estático que escolhe produtos por string é automaticamente o Factory Method GoF? <strong>Não:</strong> isso pode ser uma fábrica simples; compare os criadores da aula 19.</li>
+</ol>
+</section>
+
+<section id="exemplos">
+<h2>Guia rápido dos exemplos executáveis</h2>
+<p>Após instalar o JDK, abra o PowerShell na raiz do curso e execute <code>cd .\java\exemplos</code> uma vez. Em seguida, escolha uma linha da tabela. Cada compilação gera arquivos <code>.class</code>; eles não são código-fonte e não precisam ser adicionados ao Git.</p>
+<div class="tabela"><table>
+<thead><tr><th>Aula</th><th>Arquivo</th><th>Compilar e executar na pasta de exemplos</th><th>Resultado principal</th></tr></thead>
+<tbody>
+<tr><td>02</td><td><a href="exemplos/OlaMundo.java">OlaMundo.java</a></td><td><code>javac OlaMundo.java</code><br><code>java OlaMundo</code></td><td>Ola, mundo!</td></tr>
+<tr><td>03–04</td><td><a href="exemplos/Fundamentos.java">Fundamentos.java</a></td><td><code>javac Fundamentos.java</code><br><code>java Fundamentos</code></td><td>Total e separação de 3 itens</td></tr>
+<tr><td>06</td><td><a href="exemplos/EstoqueProdutos.java">EstoqueProdutos.java</a></td><td><code>javac EstoqueProdutos.java</code><br><code>java EstoqueProdutos</code></td><td>Sensor: 5</td></tr>
+<tr><td>07</td><td><a href="exemplos/EntregaPolimorfismo.java">EntregaPolimorfismo.java</a></td><td><code>javac EntregaPolimorfismo.java</code><br><code>java EntregaPolimorfismo</code></td><td>Entregas no balcão e domicílio</td></tr>
+<tr><td>10</td><td><a href="exemplos/LojaStrategy.java">LojaStrategy.java</a></td><td><code>javac LojaStrategy.java</code><br><code>java LojaStrategy</code></td><td>5000 e 4200 centavos</td></tr>
+<tr><td>11</td><td><a href="exemplos/NotificacoesFactory.java">NotificacoesFactory.java</a></td><td><code>javac NotificacoesFactory.java</code><br><code>java NotificacoesFactory</code></td><td>E-mail e SMS simulados</td></tr>
+<tr><td>12</td><td><a href="exemplos/SensorObserver.java">SensorObserver.java</a></td><td><code>javac SensorObserver.java</code><br><code>java SensorObserver</code></td><td>Painel e registro de temperaturas</td></tr>
+<tr><td>15</td><td><a href="exemplos/EntradaPedido.java">EntradaPedido.java</a></td><td><code>javac EntradaPedido.java</code><br><code>java EntradaPedido</code></td><td>Solicita quantidade e preço em centavos</td></tr>
+<tr><td>16</td><td><a href="exemplos/ColecoesPedido.java">ColecoesPedido.java</a></td><td><code>javac ColecoesPedido.java</code><br><code>java ColecoesPedido</code></td><td>Itens e total de 3500 centavos</td></tr>
+<tr><td>17</td><td><a href="exemplos/PedidoBuilder.java">PedidoBuilder.java</a></td><td><code>javac PedidoBuilder.java</code><br><code>java PedidoBuilder</code></td><td>Pedido com opções de entrega</td></tr>
+<tr><td>18</td><td><a href="exemplos/SensorAdapter.java">SensorAdapter.java</a></td><td><code>javac SensorAdapter.java</code><br><code>java SensorAdapter</code></td><td>77 °F convertidos em 25,0 °C</td></tr>
+<tr><td>19</td><td><a href="exemplos/AvisoFactoryMethod.java">AvisoFactoryMethod.java</a></td><td><code>javac AvisoFactoryMethod.java</code><br><code>java AvisoFactoryMethod</code></td><td>Avisos simulados criados por subclasses</td></tr>
+<tr><td>20</td><td><a href="exemplos/OrdenacaoStrategy.java">OrdenacaoStrategy.java</a></td><td><code>javac OrdenacaoStrategy.java</code><br><code>java OrdenacaoStrategy</code></td><td>Ordenação por nome e tamanho</td></tr>
+</tbody></table></div>
+<p>Se o arquivo abrir no navegador em vez de no editor, localize-o em <code>java\exemplos</code> no VS Code. O <code>rodar.ps1</code> do curso não compila Java; use os comandos da tabela. No laboratório local, a aula e os códigos podem ser consultados, mas a execução Java continua sendo feita no terminal.</p>
+</section>
+
+<section id="projeto">
+<h2>Projeto integrador — loja de sensores fictícia</h2>
+<p><strong>Objetivo:</strong> relacionar fundamentos, POO e padrões. Parta de <code>LojaStrategy.java</code>, não há banco de dados ou serviço externo.</p>
+<ol>
+<li>Desenhe a regra: pedido tem valor em centavos e recebe uma estratégia de desconto. Explique por que o pedido depende da interface.</li>
+<li>Crie mais uma estratégia e escreva pelo menos três casos: valor normal, zero e desconto acima do valor; registre entrada e saída esperada antes de executar.</li>
+<li>Adapte a fábrica de notificação para escolher entre dois canais simulados. Um canal desconhecido deve produzir erro explícito.</li>
+<li>Discuta como avisar painel e registro quando o estado de um pedido mudar, usando as ideias do Observer; diferencie evento local de uma fila persistente.</li>
+<li>Apresente vantagens, custos e uma alternativa sem padrão. Não exponha dados reais nem prometa processamento ou envio reais.</li>
+</ol>
+<p><strong>Critérios de conclusão:</strong> programa compila, resultados coincidem com os casos previstos, valores inválidos são rejeitados e a equipe explica os contratos e limites da solução.</p>
+<h3>Continuação sugerida</h3>
+<p>Após as aulas 15–20, pratique os exemplos de entrada, coleções, Builder, Adapter e Factory Method. Para futuras aulas: arquivos e pacotes; testes automatizados com JUnit; Maven/Gradle; persistência, APIs HTTP e injeção de dependências. Esses tópicos futuros ainda não estão implementados nesta matéria.</p>
+</section>
+<p><a href="../mapa_curso.html">← Voltar ao mapa de trilhas</a> · <a href="../index.html">Página inicial</a></p>
+</body>
+</html>

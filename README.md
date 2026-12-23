@@ -11,6 +11,8 @@ Abra [mapa_curso.html](mapa_curso.html) no navegador para escolher uma trilha, c
 
 Para analise de dados, Big Data, inteligencia artificial e machine learning, comece pela [trilha de dados e IA](dados_ia/index.html). Os exemplos usam Python 3 e sua biblioteca padrao, com dados ficticios, sem conexao a dispositivos. A analise processa o CSV linha a linha; o classificador e apenas uma demonstracao, nao um modelo validado para uso real.
 
+Para aprender Java desde a instalacao ate POO e padroes de projeto, comece pela [aula guiada com slides e atividades](java/comecar.html) e depois abra a [trilha de Java](java/index.html). As interacoes sao simulacoes no navegador; executar os exemplos requer instalar separadamente um JDK 21 ou superior. Os instaladores gerais nao instalam Java. Os exemplos sao compilados com `javac` e executados com `java`, conforme o [guia de exemplos](java/index.html#exemplos); `rodar.ps1` nao compila Java.
+
 ## Baixar, executar e entender (inicio rapido)
 
 | Passo | O que fazer |
@@ -72,6 +74,7 @@ curso_programacao
 |-- sistemas_embarcados           (simulacoes em C, VHDL, conceitos)
 |-- integracao                    (ESP32 + MQTT + Node-RED + banco + app)
 |-- dados_ia                      (analise de dados, Big Data e introducao a IA/ML)
+|-- java                          (fundamentos, POO, padroes e exemplos Java)
 |-- mapa_curso.html               (trilhas por nivel e localizacao dos modulos)
 |-- index.html                    (pagina com botoes Professor e Aluno)
 |-- instalar_professor.ps1        (baixa tudo e instala dependencias)

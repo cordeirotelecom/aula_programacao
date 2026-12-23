@@ -48,6 +48,7 @@ const TIPOS_MIME = {
   ".vhd": "text/plain; charset=utf-8",
   ".c": "text/plain; charset=utf-8",
   ".cpp": "text/plain; charset=utf-8",
+  ".java": "text/plain; charset=utf-8",
 };
 const EXTENSOES_MATERIAL = new Set(Object.keys(TIPOS_MIME));
 
