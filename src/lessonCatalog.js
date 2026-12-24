@@ -8,6 +8,18 @@ function numbered(prefix, files, extension = 'html') {
   );
 }
 
+function codeSeries(prefix, files, extension) {
+  return files.map((file) => material(
+    file
+      .replace(/^\d+_/, '')
+      .replaceAll('_', ' ')
+      .replace(/\.(c|cpp|py|ino|vhd)$/, '')
+      .replace(/^\w/, (letter) => letter.toUpperCase()),
+    `${prefix}/${file}`,
+    extension,
+  ));
+}
+
 export const lessonCatalog = {
   java: {
     title: 'Java',
@@ -20,9 +32,21 @@ export const lessonCatalog = {
           `java/index.html#aula${String(index + 1).padStart(2, '0')}`,
         ),
       ),
-      material('Exemplo: Olá, mundo', 'java/exemplos/OlaMundo.java', 'java'),
-      material('Exemplo: Strategy', 'java/exemplos/LojaStrategy.java', 'java'),
-      material('Exemplo: Observer', 'java/exemplos/SensorObserver.java', 'java'),
+      ...numbered('java/exemplos', [
+        ['Exemplo: Olá, mundo', 'OlaMundo.java'],
+        ['Exemplo: Fundamentos', 'Fundamentos.java'],
+        ['Exemplo: Entrada do pedido', 'EntradaPedido.java'],
+        ['Exemplo: Coleções de pedidos', 'ColecoesPedido.java'],
+        ['Exemplo: Estoque de produtos', 'EstoqueProdutos.java'],
+        ['Exemplo: Entrega polimórfica', 'EntregaPolimorfismo.java'],
+        ['Exemplo: Strategy', 'LojaStrategy.java'],
+        ['Exemplo: Ordenação Strategy', 'OrdenacaoStrategy.java'],
+        ['Exemplo: Fábrica de notificações', 'NotificacoesFactory.java'],
+        ['Exemplo: Factory Method', 'AvisoFactoryMethod.java'],
+        ['Exemplo: Builder', 'PedidoBuilder.java'],
+        ['Exemplo: Adapter', 'SensorAdapter.java'],
+        ['Exemplo: Observer', 'SensorObserver.java'],
+      ], 'java'),
     ],
   },
   python: {
@@ -115,6 +139,16 @@ export const lessonCatalog = {
       material('Calculadora de redes', 'redes/03_calculadora_web/index.html'),
       material('Exercícios com respostas', 'redes/04_exercicios/exercicios_sub_redes.html'),
       material('Laboratório interativo', 'redes/05_laboratorio/index.html'),
+      ...numbered('redes/06_python', [
+        ['Python: mesma rede', '01_mesma_rede.py'],
+        ['Python: VLSM', '02_vlsm.py'],
+        ['Python: scanner de portas', '03_scanner_portas.py'],
+        ['Python: diagnóstico de rede', '04_diagnostico_rede.py'],
+        ['Python: IPv6', '05_ipv6.py'],
+        ['Python: plano de endereçamento', '06_plano_enderecamento.py'],
+        ['Python: tabela de rotas', '07_tabela_de_rotas.py'],
+        ['Python: cliente e servidor TCP', '08_servidor_cliente_tcp.py'],
+      ], 'python'),
     ],
   },
   'c-cpp': {
@@ -140,6 +174,40 @@ export const lessonCatalog = {
         ['C++: Repetições', '06_repeticoes.cpp'],
         ['C++: Vetores', '07_vetores.cpp'],
         ['C++: Funções', '08_funcoes.cpp'],
+      ], 'cpp'),
+      ...codeSeries('c/02_intermediario', [
+        '01_while_dowhile.c', '02_strings.c', '03_ponteiros.c', '04_matrizes.c',
+        '05_structs.c', '06_enum_typedef.c', '07_recursao.c', '08_alocacao_dinamica.c',
+        '09_arquivos.c', '10_macros_constantes.c',
+      ], 'c'),
+      ...codeSeries('cpp/02_intermediario', [
+        '01_while_dowhile.cpp', '02_strings.cpp', '03_ponteiros_referencias.cpp',
+        '04_array_vector.cpp', '05_structs.cpp', '06_enum_class.cpp', '07_recursao.cpp',
+        '08_memoria_dinamica.cpp', '09_arquivos.cpp', '10_classes.cpp',
+      ], 'cpp'),
+      ...codeSeries('c/03_aplicacoes_praticas', [
+        '01_calculadora.c', '02_media_notas.c', '03_conversor_temperatura.c',
+        '04_tabuada.c', '05_numeros_primos.c', '06_fibonacci.c',
+        '07_cadastro_alunos.c', '08_jogo_adivinhacao.c', '09_ordenacao_bolha.c',
+        '10_contar_vogais.c',
+      ], 'c'),
+      ...codeSeries('cpp/03_aplicacoes_praticas', [
+        '01_calculadora.cpp', '02_media_notas.cpp', '03_conversor_temperatura.cpp',
+        '04_tabuada.cpp', '05_numeros_primos.cpp', '06_fibonacci.cpp',
+        '07_cadastro_alunos.cpp', '08_jogo_adivinhacao.cpp', '09_ordenacao.cpp',
+        '10_contar_vogais.cpp',
+      ], 'cpp'),
+      ...codeSeries('c/04_sistemas_embarcados', [
+        '01_led_blink.c', '02_entrada_digital.c', '03_alarme_temperatura.c',
+        '04_leitura_adc.c', '05_pwm_led.c', '06_comunicacao_uart.c',
+        '07_temporizador.c', '08_maquina_estados.c', '09_leituras_sensor.c',
+        '10_operacoes_bits.c',
+      ], 'c'),
+      ...codeSeries('cpp/04_sistemas_embarcados', [
+        '01_led_blink.cpp', '02_entrada_digital.cpp', '03_alarme_temperatura.cpp',
+        '04_leitura_adc.cpp', '05_pwm_led.cpp', '06_comunicacao_uart.cpp',
+        '07_temporizador.cpp', '08_maquina_estados.cpp', '09_leituras_sensor.cpp',
+        '10_operacoes_bits.cpp',
       ], 'cpp'),
     ],
   },
@@ -182,6 +250,12 @@ export const lessonCatalog = {
         '07_sensor_ldr/07_sensor_ldr',
         '08_sensor_temperatura_lm35/08_sensor_temperatura_lm35',
         '09_buzzer_melodia/09_buzzer_melodia',
+        '10_ultrassonico_hcsr04/10_ultrassonico_hcsr04',
+        '11_servo_motor/11_servo_motor',
+        '12_millis_sem_delay/12_millis_sem_delay',
+        '13_interrupcao_botao/13_interrupcao_botao',
+        '14_eeprom_contador/14_eeprom_contador',
+        '15_projeto_alarme/15_projeto_alarme',
       ].map((file, index) => material(
         `${String(index + 1).padStart(2, '0')}: ${file.split('/')[0].replaceAll('_', ' ')}`,
         `arduino/${file}.ino`,
@@ -206,6 +280,19 @@ export const lessonCatalog = {
       material('Piscar LED', 'esp32/02_passo_a_passo/02_piscar_led/02_piscar_led.ino', 'arduino'),
       material('Conectar ao Wi-Fi', 'esp32/02_passo_a_passo/07_wifi_conectar/07_wifi_conectar.ino', 'arduino'),
       material('Servidor Web para LED', 'esp32/02_passo_a_passo/08_servidor_web_led/08_servidor_web_led.ino', 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/03_botao_entrada', ['03_botao_entrada.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/04_leitura_analogica', ['04_leitura_analogica.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/05_pwm_brilho_led', ['05_pwm_brilho_led.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/06_touch_capacitivo', ['06_touch_capacitivo.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/09_interrupcao_botao', ['09_interrupcao_botao.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/10_dois_nucleos', ['10_dois_nucleos.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/11_deep_sleep', ['11_deep_sleep.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/12_memoria_preferences', ['12_memoria_preferences.ino'], 'arduino'),
+      ...codeSeries('esp32/02_passo_a_passo/13_ble_servidor', ['13_ble_servidor.ino'], 'arduino'),
+      material('Projeto: semáforo de pedestres', 'esp32/03_projetos/proj_01_semaforo_pedestre/proj_01_semaforo_pedestre.ino', 'arduino'),
+      material('Projeto: painel Web AP', 'esp32/03_projetos/proj_02_painel_web_ap/proj_02_painel_web_ap.ino', 'arduino'),
+      material('Projeto: alarme deep sleep', 'esp32/03_projetos/proj_03_alarme_deep_sleep/proj_03_alarme_deep_sleep.ino', 'arduino'),
+      material('Projeto: macropad USB', 'esp32/03_projetos/proj_04_s3_macropad_usb/proj_04_s3_macropad_usb.ino', 'arduino'),
       material('Projetos ESP32', 'esp32/03_projetos/projetos_esp32.html'),
       material('Exercícios ESP32', 'esp32/04_exercicios/exercicios_esp32.html'),
     ],
@@ -232,6 +319,18 @@ export const lessonCatalog = {
       ['Depuração e boas práticas', '06_depuracao_e_boas_praticas.html'],
       ['Monitor temporizado', '07_monitor_temporizado.html'],
     ]).concat(
+      codeSeries('sistemas_embarcados/02_simulacoes_c', [
+        'sim_01_maquina_estados.c', 'sim_02_uart_bits.c', 'sim_03_timer_interrupcao.c',
+        'sim_04_escalonador_rtos.c', 'sim_05_pwm_ascii.c', 'sim_06_adc_filtro.c',
+        'sim_07_crc_checksum.c', 'sim_08_i2c_spi.c', 'sim_09_fila_circular.c',
+        'sim_10_watchdog_debounce.c', 'sim_11_bits_registradores.c',
+        'sim_12_monitor_temporizado.c',
+      ], 'c'),
+      codeSeries('sistemas_embarcados/01_vhdl/aulas', [
+        '01_porta_and.vhd', '02_mux_somador.vhd', '03_contador.vhd',
+        '04_display_7seg.vhd', '05_semaforo_fsm.vhd', '06_pwm.vhd',
+        '07_registrador_deslocamento.vhd', '08_uart_tx.vhd',
+      ], 'vhdl'),
       material('Exercícios', 'sistemas_embarcados/04_exercicios/exercicios_embarcados.html'),
     ),
   },
@@ -266,6 +365,14 @@ export const lessonCatalog = {
     lessons: [
       material('Como as peças se encaixam', 'integracao/01_conceitos/01_como_as_pecas_se_encaixam.html'),
       material('Aplicação de demonstração', 'integracao/02_projeto/app/index.html'),
+      material('Aplicação: JavaScript', 'integracao/02_projeto/app/script.js', 'javascript'),
+      material('Aplicação: estilos', 'integracao/02_projeto/app/estilo.css', 'css'),
+      material('Simulador de sensores', 'integracao/02_projeto/simulador.js', 'javascript'),
+      material('Broker MQTT', 'integracao/02_projeto/broker.js', 'javascript'),
+      material('API', 'integracao/02_projeto/api.js', 'javascript'),
+      material('Ingestor', 'integracao/02_projeto/ingestor.js', 'javascript'),
+      material('Teste de integração', 'integracao/02_projeto/teste_integracao.js', 'javascript'),
+      material('Fluxos Node-RED', 'integracao/02_projeto/node-red/flows.json', 'json'),
       material('Passo a passo completo', 'integracao/03_passo_a_passo/01_passo_a_passo_completo.html'),
       material('Exercícios de integração', 'integracao/04_exercicios/exercicios_integracao.html'),
     ],

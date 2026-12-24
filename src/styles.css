@@ -347,6 +347,77 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .lesson-navigation .button-primary { border-color: var(--green); color: #063626; background: var(--green); }
 .lesson-navigation .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .reset-code { margin-left: auto; }
+.presentation-controls {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  color: white;
+  background: rgba(8,28,46,.92);
+  box-shadow: 0 14px 34px rgba(0,0,0,.25);
+  backdrop-filter: blur(14px);
+  opacity: .32;
+  transform: translateX(-50%);
+  transition: opacity .18s ease;
+}
+.presentation-controls:hover, .presentation-controls:focus-within { opacity: 1; }
+.presentation-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  gap: 7px;
+  border: 1px solid #3a5265;
+  border-radius: 8px;
+  color: #dce9f1;
+  background: #173247;
+}
+.presentation-controls button:hover { border-color: #6b879b; background: #1f4058; }
+.presentation-controls button:disabled { opacity: .35; cursor: not-allowed; }
+.presentation-controls .presentation-exit { min-width: auto; padding: 0 12px; color: white; font-size: .72rem; font-weight: 700; }
+.presentation-exit kbd { padding: 2px 5px; border: 1px solid #587085; border-radius: 4px; color: #b8cbd8; font: .61rem inherit; }
+.presentation-title { min-width: 170px; max-width: 320px; padding: 0 10px 0 7px; }
+.presentation-title span { display: block; color: #72dcb5; font-size: .59rem; font-weight: 800; letter-spacing: .08em; }
+.presentation-title strong { display: block; margin-top: 2px; overflow: hidden; font-size: .73rem; text-overflow: ellipsis; white-space: nowrap; }
+.online-classroom.presentation-mode { background: #fff; }
+.online-classroom.presentation-mode .class-toolbar,
+.online-classroom.presentation-mode .lesson-sidebar,
+.online-classroom.presentation-mode .lesson-topline,
+.online-classroom.presentation-mode .notes-panel,
+.online-classroom.presentation-mode .lesson-navigation,
+.online-classroom.presentation-mode .sidebar-backdrop { display: none !important; }
+.online-classroom.presentation-mode .lesson-workspace { margin: 0; padding: 0; }
+.online-classroom.presentation-mode .lesson-stage {
+  max-width: none;
+  height: 100vh;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.online-classroom.presentation-mode .lesson-stage iframe { height: 100vh; min-height: 100vh; }
+.online-classroom.presentation-mode .code-classroom { padding: clamp(28px, 4vw, 70px); background: #fff; }
+.online-classroom.presentation-mode .code-intro h2 { font-size: clamp(1.6rem, 2.5vw, 2.5rem); }
+.online-classroom.presentation-mode .code-editor { min-height: calc(100vh - 300px); font-size: clamp(.85rem, 1.25vw, 1.12rem); }
+.online-classroom.presentation-mode .code-output pre { font-size: clamp(.82rem, 1.15vw, 1.05rem); }
+
+/* High-contrast classroom palette for projectors and low-visibility environments. */
+.lesson-topline h1, .sidebar-heading h2, .code-intro h2 { color: #07253a; }
+.lesson-list button { color: #29475b; }
+.lesson-list small, .sidebar-progress, .sidebar-footer span { color: #607786; }
+.lesson-stage { border-color: #b9ccd9; }
+.code-language { color: #006f49; }
+.complete-button.done { color: #064e38; background: #d9f4e9; }
+.code-editor { color: #f1f7fb; background: #071d2b; }
+.code-editor-label { background: #123447; color: #d7e8f2; }
+.code-output pre { color: #0d2a3d; }
 
 .classroom-header { color: white; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.08); }
 .setup-page { background: #f6f9fc; }
@@ -471,6 +542,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .reset-code { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin: 0; }
   .lesson-navigation .button { width: 100%; }
   .sidebar-heading .mobile-only { color: #506b7d; background: white; border-color: #d8e4eb; }
+  .presentation-title { display: none; }
+  .presentation-controls { bottom: 10px; max-width: calc(100% - 20px); }
+  .online-classroom.presentation-mode .code-classroom { padding: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -46,7 +46,7 @@ const tracks = [
     description: 'Fundamentos, orientação a objetos e padrões de projeto.',
     category: 'Programação',
     level: 'Comece aqui',
-    lessons: 20,
+    lessons: 34,
     href: 'java/comecar.html',
     icon: Code2,
     color: 'orange',
@@ -58,7 +58,7 @@ const tracks = [
     description: 'Primeiros programas, aplicações e experimentos no navegador.',
     category: 'Programação',
     level: 'Iniciante',
-    lessons: 10,
+    lessons: 11,
     href: 'python/experimente.html',
     icon: Braces,
     color: 'blue',
@@ -82,7 +82,7 @@ const tracks = [
     description: 'IP, sub-redes, protocolos, exercícios e laboratório.',
     category: 'Infraestrutura',
     level: 'Iniciante',
-    lessons: 27,
+    lessons: 30,
     href: 'redes/index.html',
     icon: Network,
     color: 'cyan',
@@ -130,7 +130,7 @@ const tracks = [
     description: 'Wi-Fi, GPIO, sensores e projetos conectados.',
     category: 'Hardware',
     level: 'Intermediário',
-    lessons: 16,
+    lessons: 26,
     href: 'esp32/01_conceitos/07_roteiro_passo_a_passo.html',
     icon: Cpu,
     color: 'green',
@@ -154,7 +154,7 @@ const tracks = [
     description: 'Conceitos, simulações, VHDL e lógica digital.',
     category: 'Hardware',
     level: 'Intermediário',
-    lessons: 12,
+    lessons: 28,
     href: 'sistemas_embarcados/03_conceitos/01_o_que_e_sistema_embarcado.html',
     icon: CircuitBoard,
     color: 'orange',
@@ -178,7 +178,7 @@ const tracks = [
     description: 'ESP32, MQTT, Node-RED, banco de dados e aplicação.',
     category: 'Projeto',
     level: 'Avançado',
-    lessons: 10,
+    lessons: 12,
     href: 'integracao/03_passo_a_passo/01_passo_a_passo_completo.html',
     icon: Sparkles,
     color: 'pink',
@@ -320,7 +320,7 @@ function App() {
               </div>
               <div className="hero-facts" aria-label="Resumo do curso">
                 <span><strong>12</strong> trilhas</span>
-                <span><strong>100+</strong> materiais</span>
+                <span><strong>295</strong> materiais</span>
                 <span><strong>1</strong> portal</span>
               </div>
             </div>

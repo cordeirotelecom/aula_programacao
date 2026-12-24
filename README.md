@@ -23,12 +23,13 @@ As aulas e laboratorios feitos em HTML funcionam diretamente pelo navegador. C, 
 
 ## Ensinar e estudar sem baixar
 
-Abra `aula.html?trilha=java` (ou escolha qualquer card no portal). A sala virtual mostra 170 materiais das 12 trilhas dentro do proprio site, com:
+Abra `aula.html?trilha=java` (ou escolha qualquer card no portal). A sala virtual mostra 295 materiais das 12 trilhas dentro do proprio site, com:
 
 - navegacao sequencial entre aulas;
 - modo de apresentacao em tela cheia;
 - codigo C/C++, Java e Arduino visivel e editavel;
 - execucao de Python diretamente no navegador;
+- modo apresentacao sem barras laterais, cabecalho ou controles da sala;
 - paginas, projetos e laboratorios Web executados em um visualizador integrado;
 - progresso e anotacoes salvos no navegador.
 

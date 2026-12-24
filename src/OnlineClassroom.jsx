@@ -11,6 +11,7 @@ import {
   Home,
   LoaderCircle,
   Menu,
+  Minimize2,
   MonitorPlay,
   Play,
   RotateCcw,
@@ -57,6 +58,7 @@ function OnlineClassroom() {
   const [output, setOutput] = useState('');
   const [running, setRunning] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [presentationMode, setPresentationMode] = useState(false);
   const [lessonQuery, setLessonQuery] = useState('');
   const [completed, setCompleted] = useState(() => {
     try {
@@ -110,6 +112,30 @@ function OnlineClassroom() {
     };
   }, [isHtml, lesson.path, lessonIndex, trackId]);
 
+  useEffect(() => {
+    function onFullscreenChange() {
+      if (!document.fullscreenElement) setPresentationMode(false);
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      if (event.key === 'Escape' && presentationMode) {
+        exitPresentation();
+      } else if (presentationMode && event.key === 'ArrowLeft' && lessonIndex > 0) {
+        selectLesson(lessonIndex - 1);
+      } else if (presentationMode && event.key === 'ArrowRight' && lessonIndex < track.lessons.length - 1) {
+        selectLesson(lessonIndex + 1);
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [lessonIndex, presentationMode, track.lessons.length]);
+
   function selectLesson(index) {
     setLessonIndex(index);
     setSidebarOpen(false);
@@ -149,16 +175,25 @@ function OnlineClassroom() {
     }
   }
 
-  async function openFullscreen() {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen();
-    } else {
-      await classroomRef.current?.requestFullscreen();
+  async function openPresentation() {
+    setPresentationMode(true);
+    setSidebarOpen(false);
+    if (!document.fullscreenElement && classroomRef.current?.requestFullscreen) {
+      try {
+        await classroomRef.current.requestFullscreen();
+      } catch {
+        // The CSS presentation mode remains available when browser fullscreen is blocked.
+      }
     }
   }
 
+  async function exitPresentation() {
+    setPresentationMode(false);
+    if (document.fullscreenElement) await document.exitFullscreen();
+  }
+
   return (
-    <div className="online-classroom" ref={classroomRef}>
+    <div className={`online-classroom ${presentationMode ? 'presentation-mode' : ''}`} ref={classroomRef}>
       <header className="class-toolbar">
         <div className="class-toolbar-brand">
           <button type="button" className="toolbar-icon mobile-only" onClick={() => setSidebarOpen(true)} aria-label="Abrir lista de aulas">
@@ -176,7 +211,7 @@ function OnlineClassroom() {
         </div>
         <div className="class-toolbar-actions">
           <a href="sala.html" className="optional-setup"><Terminal size={17} /> Instalação opcional</a>
-          <button type="button" className="toolbar-icon" onClick={openFullscreen} aria-label="Alternar tela cheia">
+          <button type="button" className="toolbar-icon" onClick={openPresentation} aria-label="Entrar no modo apresentação">
             <Expand size={20} />
           </button>
         </div>
@@ -233,7 +268,7 @@ function OnlineClassroom() {
             <button type="button" className={`complete-button ${completed.includes(lessonIndex) ? 'done' : ''}`} onClick={toggleComplete}>
               <Check size={17} /> {completed.includes(lessonIndex) ? 'Concluída' : 'Marcar como concluída'}
             </button>
-            <button type="button" className="toolbar-icon" onClick={openFullscreen} aria-label="Modo apresentação">
+            <button type="button" className="toolbar-icon" onClick={openPresentation} aria-label="Modo apresentação">
               <MonitorPlay size={20} />
             </button>
           </div>
@@ -323,6 +358,29 @@ function OnlineClassroom() {
           </button>
         </nav>
       </main>
+      {presentationMode && (
+        <div className="presentation-controls" aria-label="Controles da apresentação">
+          <div className="presentation-title">
+            <span>{lessonIndex + 1} / {track.lessons.length}</span>
+            <strong>{lesson.title}</strong>
+          </div>
+          <button
+            type="button"
+            disabled={lessonIndex === 0}
+            onClick={() => selectLesson(lessonIndex - 1)}
+            aria-label="Slide anterior"
+          ><ChevronLeft size={20} /></button>
+          <button
+            type="button"
+            disabled={lessonIndex === track.lessons.length - 1}
+            onClick={() => selectLesson(lessonIndex + 1)}
+            aria-label="Próximo slide"
+          ><ChevronRight size={20} /></button>
+          <button type="button" onClick={exitPresentation} className="presentation-exit">
+            <Minimize2 size={18} /> Sair <kbd>Esc</kbd>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
