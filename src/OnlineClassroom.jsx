@@ -37,6 +37,7 @@ const languageConfig = {
   c: { prism: 'c', label: 'Linguagem C', color: 'blue' },
   cpp: { prism: 'cpp', label: 'C++', color: 'blue' },
   css: { prism: 'css', label: 'CSS', color: 'purple' },
+  html: { prism: 'plain', label: 'HTML e Web', color: 'teal' },
   java: { prism: 'java', label: 'Java', color: 'orange' },
   javascript: { prism: 'javascript', label: 'JavaScript', color: 'yellow' },
   json: { prism: 'json', label: 'JSON', color: 'purple' },
@@ -113,6 +114,284 @@ function SyntaxCode({ source, type }) {
   );
 }
 
+function chunkCode(source, size = 18) {
+  const lines = source.replace(/^\uFEFF/, '').split('\n');
+  const chunks = [];
+  for (let index = 0; index < lines.length; index += size) {
+    chunks.push({
+      from: index + 1,
+      to: Math.min(index + size, lines.length),
+      source: lines.slice(index, index + size).join('\n'),
+    });
+  }
+  return chunks.length ? chunks : [{ from: 1, to: 1, source }];
+}
+
+function createSessionPlan(lesson, guide) {
+  return [
+    { time: '00:00–00:30', title: 'Abertura e contexto', description: `Apresente "${lesson.title}", conecte o tema a uma situação real e levante o conhecimento prévio da turma.` },
+    { time: '00:30–01:25', title: 'Fundamentos e modelo mental', description: `Explique ${guide.concepts.join(', ')}. Use desenhos, exemplos simples e perguntas de previsão.` },
+    { time: '01:25–02:10', title: 'Leitura guiada', description: 'Percorra o material em blocos. A cada bloco, peça à turma para explicar entrada, transformação e saída.' },
+    { time: '02:10–02:25', title: 'Intervalo', description: 'Pausa de 15 minutos. Retome com uma pergunta de recuperação sobre o último bloco.' },
+    { time: '02:25–03:05', title: 'Demonstração', description: 'Execute, simule ou acompanhe o resultado. Compare a saída esperada com a saída observada.' },
+    { time: '03:05–04:05', title: 'Prática guiada', description: guide.exercise },
+    { time: '04:05–04:50', title: 'Desafios e depuração', description: 'Proponha variações, antecipe erros comuns e faça a turma justificar as correções.' },
+    { time: '04:50–05:10', title: 'Revisão e avaliação', description: 'Cada estudante explica um conceito, um trecho do código e uma decisão tomada durante a prática.' },
+  ];
+}
+
+function createPresentationSlides(lesson, source, guide) {
+  const plan = createSessionPlan(lesson, guide);
+  const common = { plan };
+  if (lesson.type === 'html') {
+    return [
+      { type: 'cover', ...common, title: lesson.title, subtitle: guide.summary },
+      { type: 'objectives', ...common, title: 'O que a turma vai aprender' },
+      { type: 'plan', ...common, title: 'Roteiro da aula de 5 horas' },
+      { type: 'iframe', ...common, title: 'Material interativo', path: lesson.path },
+      { type: 'discussion', ...common, title: 'Discussão guiada' },
+      { type: 'practice', ...common, title: 'Prática orientada' },
+      { type: 'challenge', ...common, title: 'Desafio de extensão' },
+      { type: 'review', ...common, title: 'Revisão e avaliação' },
+    ];
+  }
+  const codeChunks = chunkCode(source);
+  return [
+    { type: 'cover', ...common, title: lesson.title, subtitle: guide.summary },
+    { type: 'objectives', ...common, title: 'Objetivos e resultado esperado' },
+    { type: 'plan', ...common, title: 'Roteiro da aula de 5 horas' },
+    { type: 'concepts', ...common, title: 'Mapa mental dos conceitos' },
+    ...(guide.notes.length ? [{ type: 'material', ...common, title: 'O que o próprio material destaca' }] : []),
+    ...codeChunks.map((chunk, index) => ({
+      type: 'code',
+      ...common,
+      title: `Código ${index + 1} de ${codeChunks.length}`,
+      chunk,
+      block: Math.floor(index / 2) + 1,
+    })),
+    { type: 'execution', ...common, title: 'Demonstração e saída esperada' },
+    { type: 'practice', ...common, title: 'Prática guiada' },
+    { type: 'challenge', ...common, title: 'Desafios e depuração' },
+    { type: 'review', ...common, title: 'Revisão e avaliação' },
+  ];
+}
+
+function PresentationSlide({ slide, slideIndex, slideCount, lesson, guide, sourceType, output, running, onRunPython }) {
+  const hourClock = Math.round((slideIndex / Math.max(slideCount - 1, 1)) * 310);
+  const hours = Math.floor(hourClock / 60);
+  const minutes = hourClock % 60;
+  const codeType = languageConfig[sourceType] || languageConfig.text;
+  let content;
+
+  if (slide.type === 'cover') {
+    content = (
+      <div className="slide-cover-content">
+        <span className="slide-eyebrow">{codeType.label} · AULA COMPLETA</span>
+        <h1>{slide.title}</h1>
+        <p>{slide.subtitle}</p>
+        <div className="slide-cover-meta">
+          <span><strong>5h10</strong> de trabalho didático</span>
+          <span><strong>{slideCount}</strong> telas de apresentação</span>
+          <span><strong>3</strong> momentos de prática</span>
+        </div>
+      </div>
+    );
+  } else if (slide.type === 'plan') {
+    content = (
+      <div className="agenda-slide">
+        {slide.plan.map((item, index) => (
+          <div className="agenda-item" key={item.time}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div><strong>{item.title}</strong><p>{item.description}</p></div>
+            <time>{item.time}</time>
+          </div>
+        ))}
+      </div>
+    );
+  } else if (slide.type === 'objectives') {
+    content = (
+      <div className="objective-grid">
+        <div className="objective-lead">
+          <BookOpen size={30} />
+          <h2>Ao final, a turma deve conseguir</h2>
+          <p>explicar o problema, identificar as decisões do código e produzir uma alteração válida com justificativa.</p>
+        </div>
+        {guide.concepts.map((concept, index) => (
+          <article key={concept}>
+            <span>0{index + 1}</span>
+            <h3>{concept}</h3>
+            <p>Explique com suas palavras, localize no código e aplique em um novo exemplo.</p>
+          </article>
+        ))}
+      </div>
+    );
+  } else if (slide.type === 'concepts') {
+    content = (
+      <div className="concept-map">
+        <div className="concept-map-core"><Code2 size={28} /><strong>{guide.concepts[0]}</strong></div>
+        {guide.concepts.map((concept, index) => (
+          <article key={concept}>
+            <span>{index + 1}</span>
+            <strong>{concept}</strong>
+            <p>O que entra, o que muda e o que pode ser observado.</p>
+          </article>
+        ))}
+      </div>
+    );
+  } else if (slide.type === 'material') {
+    content = (
+      <div className="material-notes-grid">
+        {guide.notes.map((note, index) => (
+          <article key={index}>
+            <span>PONTO {index + 1}</span>
+            <blockquote>{note}</blockquote>
+          </article>
+        ))}
+        <div className="teacher-question"><strong>Pergunta ao grupo</strong><p>Onde essa ideia aparece no código e como podemos comprová-la?</p></div>
+      </div>
+    );
+  } else if (slide.type === 'code') {
+    content = (
+      <div className="slide-code-layout">
+        <div className="slide-code-meta">
+          <span>BLOCO {slide.block}</span>
+          <strong>Linhas {slide.chunk.from}–{slide.chunk.to}</strong>
+          <p>Pare depois de cada trecho e peça uma previsão para a próxima transformação.</p>
+        </div>
+        <SyntaxCode source={slide.chunk.source} type={sourceType} />
+      </div>
+    );
+  } else if (slide.type === 'iframe') {
+    content = (
+      <iframe
+        className="presentation-iframe"
+        src={slide.path}
+        title={slide.title}
+        sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
+      />
+    );
+  } else if (slide.type === 'execution') {
+    content = (
+      <div className="execution-slide">
+        <div>
+          <Terminal size={28} />
+          <h2>Antes de executar</h2>
+          <ol>
+            <li>Escreva a saída esperada no quadro.</li>
+            <li>Identifique a condição ou cálculo decisivo.</li>
+            <li>{sourceType === 'python' ? 'Execute pelo botão abaixo.' : 'Simule o resultado passo a passo ou compile localmente como complemento.'}</li>
+          </ol>
+        </div>
+        <div className="execution-console">
+          <div><span>SAÍDA</span>{sourceType === 'python' && (
+            <button type="button" onClick={onRunPython} disabled={running}>
+              {running ? <LoaderCircle className="spin" size={17} /> : <Play size={17} />}
+              {running ? 'Executando' : 'Executar Python'}
+            </button>
+          )}</div>
+          <pre>{output || 'Registre a previsão aqui e compare com o resultado observado.'}</pre>
+        </div>
+      </div>
+    );
+  } else if (slide.type === 'discussion') {
+    content = (
+      <div className="discussion-slide">
+        <span>PERGUNTE ANTES DE RESPONDER</span>
+        <h2>Qual é o problema central deste material?</h2>
+        <div className="question-grid">
+          <article><strong>Entrada</strong><p>Que dados ou ações chegam ao sistema?</p></article>
+          <article><strong>Processamento</strong><p>Qual transformação ou regra resolve o problema?</p></article>
+          <article><strong>Saída</strong><p>Que resultado prova que a solução funcionou?</p></article>
+          <article><strong>Limites</strong><p>O que ainda não está coberto e pode gerar erro?</p></article>
+        </div>
+      </div>
+    );
+  } else if (slide.type === 'practice') {
+    content = (
+      <div className="practice-slide">
+        <span className="slide-phase">PRÁTICA · 60 MIN</span>
+        <h2>Reproduzir, alterar, explicar</h2>
+        <div className="practice-columns">
+          <article><span>1</span><h3>Reproduzir</h3><p>Refaça o exemplo sem copiar bloco por bloco. Compare a estrutura e o resultado.</p></article>
+          <article><span>2</span><h3>Alterar</h3><p>{guide.exercise}</p></article>
+          <article><span>3</span><h3>Explicar</h3><p>Apresente a mudança, a previsão, a saída observada e o motivo da diferença.</p></article>
+        </div>
+      </div>
+    );
+  } else if (slide.type === 'challenge') {
+    content = (
+      <div className="challenge-slide">
+        <div>
+          <span className="slide-phase">DESAFIO · 45 MIN</span>
+          <h2>Quebre a solução para entendê-la melhor</h2>
+          <ol>
+            <li>Crie uma entrada inválida ou fora do caso comum.</li>
+            <li>Preveja qual parte deve falhar e por quê.</li>
+            <li>Corrija o problema sem remover a validação.</li>
+            <li>Compare a versão original com a solução da turma.</li>
+          </ol>
+        </div>
+        <aside>
+          <strong>Critérios de qualidade</strong>
+          <p>✓ O resultado é verificável<br />✓ A explicação usa termos corretos<br />✓ O erro é tratado<br />✓ A alteração é justificada</p>
+        </aside>
+      </div>
+    );
+  } else {
+    content = (
+      <div className="review-slide">
+        <span className="slide-phase">FECHAMENTO · 20 MIN</span>
+        <h2>Explique em 90 segundos</h2>
+        <div className="review-questions">
+          <p><strong>1.</strong> Qual conceito principal desta aula?</p>
+          <p><strong>2.</strong> Qual trecho prova esse conceito?</p>
+          <p><strong>3.</strong> O que acontece se alterarmos uma condição?</p>
+          <p><strong>4.</strong> Onde usar essa solução em outro problema?</p>
+        </div>
+        <div className="exit-ticket"><strong>Ticket de saída</strong><span>Uma coisa aprendida + uma dúvida + uma aplicação real</span></div>
+      </div>
+    );
+  }
+
+  return (
+    <article className={`presentation-slide presentation-slide-${slide.type}`}>
+      <header className="presentation-slide-header">
+        <span>{lesson.title}</span>
+        <span>{String(hours).padStart(2, '0')}h{String(minutes).padStart(2, '0')} de 05h10</span>
+      </header>
+      <div className="presentation-slide-body">
+        {!['cover', 'iframe'].includes(slide.type) && <h1>{slide.title}</h1>}
+        {content}
+      </div>
+      <footer className="presentation-slide-footer">
+        <span>Portal de Aulas · Prof. Vagner Cordeiro</span>
+        <strong>{slideIndex + 1} / {slideCount}</strong>
+      </footer>
+    </article>
+  );
+}
+
+function SessionPlan({ lesson, guide }) {
+  return (
+    <details className="session-plan">
+      <summary>
+        <span><MonitorPlay size={18} /> Plano completo para 5 horas e 10 minutos</span>
+        <small>Abertura, explicação, prática, intervalo e avaliação</small>
+      </summary>
+      <div className="session-plan-grid">
+        {createSessionPlan(lesson, guide).map((item, index) => (
+          <article key={item.time}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <time>{item.time}</time>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function loadPyodide() {
   if (pyodidePromise) return pyodidePromise;
   pyodidePromise = new Promise((resolve, reject) => {
@@ -149,6 +428,7 @@ function OnlineClassroom() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
   const [codeView, setCodeView] = useState('explain');
   const [lessonQuery, setLessonQuery] = useState('');
   const [completed, setCompleted] = useState(() => {
@@ -168,6 +448,8 @@ function OnlineClassroom() {
     .map((item, index) => ({ ...item, index }))
     .filter((item) => item.title.toLocaleLowerCase('pt-BR').includes(lessonQuery.toLocaleLowerCase('pt-BR')));
   const guide = getLessonGuide(lesson, source);
+  const presentationSlides = createPresentationSlides(lesson, source, guide);
+  const currentSlide = presentationSlides[Math.min(slideIndex, presentationSlides.length - 1)];
 
   useEffect(() => {
     const nextParams = new URLSearchParams(window.location.search);
@@ -181,6 +463,7 @@ function OnlineClassroom() {
     setOutput('');
     setSource('');
     setCodeView('explain');
+    setSlideIndex(0);
     setSidebarOpen(false);
     setNotes(localStorage.getItem(`course-note-${trackId}-${lessonIndex}`) || '');
     if (isHtml) return;
@@ -219,15 +502,15 @@ function OnlineClassroom() {
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
       if (event.key === 'Escape' && presentationMode) {
         exitPresentation();
-      } else if (presentationMode && event.key === 'ArrowLeft' && lessonIndex > 0) {
-        selectLesson(lessonIndex - 1);
-      } else if (presentationMode && event.key === 'ArrowRight' && lessonIndex < track.lessons.length - 1) {
-        selectLesson(lessonIndex + 1);
+      } else if (presentationMode && event.key === 'ArrowLeft') {
+        previousSlide();
+      } else if (presentationMode && event.key === 'ArrowRight') {
+        nextSlide();
       }
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [lessonIndex, presentationMode, track.lessons.length]);
+  }, [lessonIndex, presentationMode, presentationSlides.length, slideIndex, track.lessons.length]);
 
   function selectLesson(index) {
     setLessonIndex(index);
@@ -277,6 +560,24 @@ function OnlineClassroom() {
       } catch {
         // The CSS presentation mode remains available when browser fullscreen is blocked.
       }
+    }
+  }
+
+  function previousSlide() {
+    if (slideIndex > 0) {
+      setSlideIndex((index) => index - 1);
+    } else if (lessonIndex > 0) {
+      selectLesson(lessonIndex - 1);
+      setSlideIndex(0);
+    }
+  }
+
+  function nextSlide() {
+    if (slideIndex < presentationSlides.length - 1) {
+      setSlideIndex((index) => index + 1);
+    } else if (lessonIndex < track.lessons.length - 1) {
+      selectLesson(lessonIndex + 1);
+      setSlideIndex(0);
     }
   }
 
@@ -390,6 +691,7 @@ function OnlineClassroom() {
                 title={lesson.title}
                 sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
               />
+              <SessionPlan lesson={lesson} guide={guide} />
             </div>
           ) : (
             <div className="code-classroom">
@@ -458,6 +760,7 @@ function OnlineClassroom() {
                       )}
                     </div>
                   </div>
+                  <SessionPlan lesson={lesson} guide={guide} />
                   {(canRunPython || output) && (
                     <div className="code-output">
                       <div><Terminal size={17} /><strong>Saída</strong></div>
@@ -502,21 +805,36 @@ function OnlineClassroom() {
         </nav>
       </main>
       {presentationMode && (
+        <div className="presentation-canvas">
+          <PresentationSlide
+            slide={currentSlide}
+            slideIndex={slideIndex}
+            slideCount={presentationSlides.length}
+            lesson={lesson}
+            guide={guide}
+            sourceType={lesson.type}
+            output={output}
+            running={running}
+            onRunPython={runPython}
+          />
+        </div>
+      )}
+      {presentationMode && (
         <div className="presentation-controls" aria-label="Controles da apresentação">
           <div className="presentation-title">
             <span>{lessonIndex + 1} / {track.lessons.length}</span>
-            <strong>{lesson.title}</strong>
+            <strong>Slide {slideIndex + 1} de {presentationSlides.length}</strong>
           </div>
           <button
             type="button"
-            disabled={lessonIndex === 0}
-            onClick={() => selectLesson(lessonIndex - 1)}
+            disabled={slideIndex === 0 && lessonIndex === 0}
+            onClick={previousSlide}
             aria-label="Slide anterior"
           ><ChevronLeft size={20} /></button>
           <button
             type="button"
-            disabled={lessonIndex === track.lessons.length - 1}
-            onClick={() => selectLesson(lessonIndex + 1)}
+            disabled={slideIndex === presentationSlides.length - 1 && lessonIndex === track.lessons.length - 1}
+            onClick={nextSlide}
             aria-label="Próximo slide"
           ><ChevronRight size={20} /></button>
           <button type="button" onClick={exitPresentation} className="presentation-exit">
