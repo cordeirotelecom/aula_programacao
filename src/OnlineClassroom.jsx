@@ -114,7 +114,7 @@ function SyntaxCode({ source, type }) {
   );
 }
 
-function chunkCode(source, size = 18) {
+function chunkCode(source, size = 10) {
   const lines = source.replace(/^\uFEFF/, '').split('\n');
   const chunks = [];
   for (let index = 0; index < lines.length; index += size) {
@@ -143,24 +143,58 @@ function createSessionPlan(lesson, guide) {
 function createPresentationSlides(lesson, source, guide) {
   const plan = createSessionPlan(lesson, guide);
   const common = { plan };
+  const sharedDepth = [
+    { type: 'analogy', ...common, title: 'Uma analogia antes do código' },
+    { type: 'foundation', ...common, title: 'Fundamentos que precisam ficar claros' },
+    { type: 'mistakes', ...common, title: 'Erros comuns antes que aconteçam' },
+    { type: 'diagnosis', ...common, title: 'Como diagnosticar sem adivinhar' },
+    { type: 'case', ...common, title: 'Estudo de caso: do problema à solução' },
+  ];
   if (lesson.type === 'html') {
     return [
       { type: 'cover', ...common, title: lesson.title, subtitle: guide.summary },
-      { type: 'objectives', ...common, title: 'O que a turma vai aprender' },
-      { type: 'plan', ...common, title: 'Roteiro da aula de 5 horas' },
+      ...guide.concepts.flatMap((concept, conceptIndex) =>
+        ['Descrever sem consultar o código', 'Localizar no material', 'Aplicar em um caso novo'].map((action, actionIndex) => ({
+          type: 'objective',
+          ...common,
+          title: `Objetivo ${conceptIndex + 1}.${actionIndex + 1}`,
+          concept,
+          conceptIndex,
+          action,
+          actionIndex,
+        })),
+      ),
+      { type: 'plan', ...common, title: 'Primeira parte · 00:00–02:25', plan: plan.slice(0, 4) },
+      ...sharedDepth.slice(0, 3),
+      { type: 'plan', ...common, title: 'Segunda parte · 02:25–05:10', plan: plan.slice(4) },
       { type: 'iframe', ...common, title: 'Material interativo', path: lesson.path },
       { type: 'discussion', ...common, title: 'Discussão guiada' },
       { type: 'practice', ...common, title: 'Prática orientada' },
+      ...sharedDepth.slice(3),
+      { type: 'levels', ...common, title: 'Três níveis de aprofundamento' },
       { type: 'challenge', ...common, title: 'Desafio de extensão' },
+      { type: 'rubric', ...common, title: 'Como avaliar o aprendizado' },
       { type: 'review', ...common, title: 'Revisão e avaliação' },
     ];
   }
   const codeChunks = chunkCode(source);
   return [
     { type: 'cover', ...common, title: lesson.title, subtitle: guide.summary },
-    { type: 'objectives', ...common, title: 'Objetivos e resultado esperado' },
-    { type: 'plan', ...common, title: 'Roteiro da aula de 5 horas' },
+    ...guide.concepts.flatMap((concept, conceptIndex) =>
+      ['Descrever sem consultar o código', 'Localizar no material', 'Aplicar em um caso novo'].map((action, actionIndex) => ({
+        type: 'objective',
+        ...common,
+        title: `Objetivo ${conceptIndex + 1}.${actionIndex + 1}`,
+        concept,
+        conceptIndex,
+        action,
+        actionIndex,
+      })),
+    ),
+    { type: 'plan', ...common, title: 'Primeira parte · 00:00–02:25', plan: plan.slice(0, 4) },
+    ...sharedDepth.slice(0, 2),
     { type: 'concepts', ...common, title: 'Mapa mental dos conceitos' },
+    { type: 'plan', ...common, title: 'Segunda parte · 02:25–05:10', plan: plan.slice(4) },
     ...(guide.notes.length ? [{ type: 'material', ...common, title: 'O que o próprio material destaca' }] : []),
     ...codeChunks.map((chunk, index) => ({
       type: 'code',
@@ -170,8 +204,11 @@ function createPresentationSlides(lesson, source, guide) {
       block: Math.floor(index / 2) + 1,
     })),
     { type: 'execution', ...common, title: 'Demonstração e saída esperada' },
+    ...sharedDepth.slice(2),
+    { type: 'levels', ...common, title: 'Três níveis de aprofundamento' },
     { type: 'practice', ...common, title: 'Prática guiada' },
     { type: 'challenge', ...common, title: 'Desafios e depuração' },
+    { type: 'rubric', ...common, title: 'Como avaliar o aprendizado' },
     { type: 'review', ...common, title: 'Revisão e avaliação' },
   ];
 }
@@ -208,21 +245,15 @@ function PresentationSlide({ slide, slideIndex, slideCount, lesson, guide, sourc
         ))}
       </div>
     );
-  } else if (slide.type === 'objectives') {
+  } else if (slide.type === 'objective') {
     content = (
-      <div className="objective-grid">
-        <div className="objective-lead">
-          <BookOpen size={30} />
-          <h2>Ao final, a turma deve conseguir</h2>
-          <p>explicar o problema, identificar as decisões do código e produzir uma alteração válida com justificativa.</p>
+      <div className="objective-focus">
+        <div className="objective-number">{String(slide.conceptIndex + 1).padStart(2, '0')}</div>
+        <div>
+          <span>EVIDÊNCIA {slide.actionIndex + 1} DO OBJETIVO</span>
+          <h2>{slide.concept}</h2>
+          <p className="objective-action">{slide.action}</p>
         </div>
-        {guide.concepts.map((concept, index) => (
-          <article key={concept}>
-            <span>0{index + 1}</span>
-            <h3>{concept}</h3>
-            <p>Explique com suas palavras, localize no código e aplique em um novo exemplo.</p>
-          </article>
-        ))}
       </div>
     );
   } else if (slide.type === 'concepts') {
@@ -293,6 +324,88 @@ function PresentationSlide({ slide, slideIndex, slideCount, lesson, guide, sourc
         </div>
       </div>
     );
+  } else if (slide.type === 'analogy') {
+    content = (
+      <div className="analogy-slide">
+        <span className="slide-phase">ANTES DO CÓDIGO · MODELO MENTAL</span>
+        <h2>Pense em uma linha de produção</h2>
+        <div className="analogy-flow">
+          <article><span>ENTRADA</span><strong>O material chega</strong><p>São dados, uma ação do usuário, um sinal ou uma leitura.</p></article>
+          <b>→</b>
+          <article><span>PROCESSO</span><strong>A regra transforma</strong><p>Decisões e cálculos mudam o estado de maneira verificável.</p></article>
+          <b>→</b>
+          <article><span>SAÍDA</span><strong>O resultado aparece</strong><p>Uma mensagem, tela, sinal, arquivo ou comportamento confirma.</p></article>
+        </div>
+        <p className="analogy-application"><strong>Aplicação desta aula:</strong> {guide.summary}</p>
+      </div>
+    );
+  } else if (slide.type === 'foundation') {
+    content = (
+      <div className="foundation-slide">
+        <div className="foundation-definition">
+          <span>DEFINIÇÃO</span>
+          <h2>{guide.concepts[0]}</h2>
+          <p>É a ideia principal usada para organizar o problema e explicar por que cada parte do material existe.</p>
+        </div>
+        <div className="foundation-list">
+          <article><strong>Observe</strong><p>Localize onde a ideia aparece.</p></article>
+          <article><strong>Explique</strong><p>Diga o que entra, muda e sai.</p></article>
+          <article><strong>Preveja</strong><p>Anticipe o resultado antes da demonstração.</p></article>
+          <article><strong>Compare</strong><p>Relacione previsão e evidência observada.</p></article>
+        </div>
+      </div>
+    );
+  } else if (slide.type === 'mistakes') {
+    content = (
+      <div className="mistakes-slide">
+        <article><span>01</span><h2>Confundir sintaxe com lógica</h2><p>O programa pode estar escrito corretamente e ainda resolver o problema errado. Teste os dois separadamente.</p></article>
+        <article><span>02</span><h2>Executar antes de prever</h2><p>Sem uma previsão, qualquer saída parece válida. Registre o resultado esperado e compare depois.</p></article>
+        <article><span>03</span><h2>Mudar várias coisas ao mesmo tempo</h2><p>Faça uma alteração por vez para descobrir qual mudança produziu cada efeito.</p></article>
+      </div>
+    );
+  } else if (slide.type === 'diagnosis') {
+    content = (
+      <div className="diagnosis-slide">
+        <span className="slide-phase">DEPURAÇÃO · MÉTODO REPRODUTÍVEL</span>
+        <h2>Observe → isole → teste → compare → explique</h2>
+        <ol>
+          <li><strong>Reproduza</strong><p>Escreva os passos exatos que levam ao problema.</p></li>
+          <li><strong>Isole</strong><p>Reduza o caso até encontrar a menor condição que falha.</p></li>
+          <li><strong>Teste</strong><p>Mude apenas uma variável, entrada ou condição.</p></li>
+          <li><strong>Compare</strong><p>Confronte esperado, observado e trecho responsável.</p></li>
+          <li><strong>Explique</strong><p>Registre a causa e como impedir que aconteça novamente.</p></li>
+        </ol>
+      </div>
+    );
+  } else if (slide.type === 'case') {
+    content = (
+      <div className="case-slide">
+        <div><span>CENÁRIO</span><h2>Um requisito aparece durante a aula</h2><p>A turma deve alterar a solução sem destruir o comportamento já validado.</p></div>
+        <ol>
+          <li><strong>Requisito</strong><p>{guide.exercise}</p></li>
+          <li><strong>Investigação</strong><p>Quais partes precisam mudar e quais devem permanecer iguais?</p></li>
+          <li><strong>Implementação</strong><p>Faça a menor alteração que atende ao requisito.</p></li>
+          <li><strong>Validação</strong><p>Teste um caso comum, um limite e um caso inválido.</p></li>
+        </ol>
+      </div>
+    );
+  } else if (slide.type === 'levels') {
+    content = (
+      <div className="levels-slide">
+        <article><span>NÍVEL 1</span><h2>Reproduzir</h2><p>Execute ou simule o exemplo original e explique sua sequência.</p><strong>15–25 min</strong></article>
+        <article><span>NÍVEL 2</span><h2>Adaptar</h2><p>Altere entrada, regra ou saída mantendo o comportamento principal.</p><strong>25–40 min</strong></article>
+        <article><span>NÍVEL 3</span><h2>Criar</h2><p>Resolva uma situação nova e defenda escolhas, limites e testes.</p><strong>40–60 min</strong></article>
+      </div>
+    );
+  } else if (slide.type === 'rubric') {
+    content = (
+      <div className="rubric-slide">
+        <article><strong>Conceito</strong><span>40 pontos</span><p>Explica o funcionamento usando termos corretos.</p></article>
+        <article><strong>Leitura</strong><span>20 pontos</span><p>Localiza entrada, processamento e saída.</p></article>
+        <article><strong>Prática</strong><span>25 pontos</span><p>Produz alteração funcional e validada.</p></article>
+        <article><strong>Argumentação</strong><span>15 pontos</span><p>Justifica escolhas, limites e testes.</p></article>
+      </div>
+    );
   } else if (slide.type === 'discussion') {
     content = (
       <div className="discussion-slide">
@@ -360,7 +473,7 @@ function PresentationSlide({ slide, slideIndex, slideCount, lesson, guide, sourc
         <span>{String(hours).padStart(2, '0')}h{String(minutes).padStart(2, '0')} de 05h10</span>
       </header>
       <div className="presentation-slide-body">
-        {!['cover', 'iframe'].includes(slide.type) && <h1>{slide.title}</h1>}
+        {!['cover', 'iframe', 'objective'].includes(slide.type) && <h1>{slide.title}</h1>}
         {content}
       </div>
       <footer className="presentation-slide-footer">
