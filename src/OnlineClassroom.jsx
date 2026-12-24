@@ -1,4 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-c';
+import 'prismjs/components/prism-cpp';
+import 'prismjs/components/prism-java';
+import 'prismjs/components/prism-python';
+import 'prismjs/components/prism-json';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +19,8 @@ import {
   Menu,
   Minimize2,
   MonitorPlay,
+  PanelLeftClose,
+  PanelLeftOpen,
   Play,
   RotateCcw,
   Search,
@@ -23,6 +31,87 @@ import {
 import { getTrackCatalog, lessonCatalog } from './lessonCatalog';
 
 let pyodidePromise;
+
+const languageConfig = {
+  arduino: { prism: 'cpp', label: 'Arduino / C++', color: 'teal' },
+  c: { prism: 'c', label: 'Linguagem C', color: 'blue' },
+  cpp: { prism: 'cpp', label: 'C++', color: 'blue' },
+  css: { prism: 'css', label: 'CSS', color: 'purple' },
+  java: { prism: 'java', label: 'Java', color: 'orange' },
+  javascript: { prism: 'javascript', label: 'JavaScript', color: 'yellow' },
+  json: { prism: 'json', label: 'JSON', color: 'purple' },
+  python: { prism: 'python', label: 'Python', color: 'green' },
+  text: { prism: 'plain', label: 'Dados', color: 'slate' },
+  vhdl: { prism: 'plain', label: 'VHDL', color: 'orange' },
+};
+
+function extractComments(source) {
+  return source
+    .match(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n]*/g)
+    ?.map((comment) => comment
+      .replace(/^\/\*+|\*+\/$/g, '')
+      .replace(/^\/\/|^#/g, '')
+      .replace(/^\s*\*?\s*/gm, '')
+      .replace(/\n+/g, ' ')
+      .trim())
+    .filter((comment) => comment.length > 24 && !/^!? ?(?:Elaborado|Executar|#include)/i.test(comment))
+    .slice(0, 5) || [];
+}
+
+function getLessonGuide(lesson, source) {
+  const text = `${lesson.title} ${source}`.toLocaleLowerCase('pt-BR');
+  const rules = [
+    { match: /uart|serial/, title: 'Comunicação serial', description: 'Entenda como os bits trafegam, como o quadro é montado e como emissor e receptor se sincronizam.' },
+    { match: /mqtt|broker|sensor/, title: 'Fluxo de dados conectado', description: 'Acompanhe a origem da informação, o transporte da mensagem e o tratamento no destino.' },
+    { match: /pwm|brilho/, title: 'Controle por PWM', description: 'Relacione ciclo de trabalho, intervalo de pulso e intensidade percebida no dispositivo.' },
+    { match: /wifi|rede|ip|vlsm|dhcp/, title: 'Conexão e endereçamento', description: 'Identifique origem, destino, conexão e como cada etapa participa da comunicação.' },
+    { match: /strategy|factory|observer|adapter|builder|padr/, title: 'Organização com padrões', description: 'Observe quais responsabilidades são separadas e quais partes podem ser trocadas sem quebrar o sistema.' },
+    { match: /estrutura|struct|objeto|classe/, title: 'Representação do problema', description: 'Veja como dados e responsabilidades são agrupados para representar uma entidade do problema.' },
+    { match: /vetor|lista|array|coleç/, title: 'Organização de coleções', description: 'Acompanhe como vários valores são armazenados, percorridos e transformados.' },
+    { match: /laço|repet|while|for/, title: 'Repetição controlada', description: 'Identifique a condição inicial, a repetição, a condição de parada e o efeito em cada passo.' },
+    { match: /decis|if|condi|switch/, title: 'Decisão no programa', description: 'Preveja os caminhos possíveis antes de executar e compare cada condição com seu resultado.' },
+    { match: /html|página|formul/, title: 'Construção da interface', description: 'Observe a estrutura, a relação entre elementos e o resultado visual apresentado ao usuário.' },
+  ];
+  const matched = rules.find((rule) => rule.match.test(text));
+  const comments = extractComments(source);
+  const concepts = [
+    ...new Set([
+      matched?.title,
+      lesson.type === 'python' ? 'Entradas, processamento e saída' : null,
+      lesson.type === 'c' || lesson.type === 'cpp' ? 'Tipos, memória e sequência de execução' : null,
+      lesson.type === 'java' ? 'Classe, método e responsabilidade' : null,
+      lesson.type === 'arduino' ? 'Setup, loop e interação com hardware' : null,
+      lesson.type === 'vhdl' ? 'Sinais, concorrência e descrição de hardware' : null,
+      /exerc/i.test(source) ? 'Exercício de alteração e validação' : null,
+    ].filter(Boolean)),
+  ].slice(0, 3);
+  const summary = matched?.description ||
+    comments[0] ||
+    `Explore ${lesson.title.toLocaleLowerCase('pt-BR')} identificando o problema, acompanhando a solução e explicando o resultado esperado.`;
+  const exerciseText = source.match(/EXERC[ÍI]CIOS?:?([\s\S]*?)(?:\/\* Executar|# Executar|$)/i)?.[1]
+    .replace(/^[\s/*#]+|[\s/*#]+$/gm, '')
+    .trim();
+  return {
+    summary,
+    concepts: concepts.length ? concepts : ['Leitura do problema', 'Sequência da solução', 'Validação do resultado'],
+    notes: comments.slice(0, 3),
+    exercise: exerciseText?.split('\n').filter(Boolean).slice(0, 4).join(' ') ||
+      'Altere um valor ou uma condição, preveja a saída e explique por que o resultado mudou.',
+  };
+}
+
+function SyntaxCode({ source, type }) {
+  const config = languageConfig[type] || languageConfig.text;
+  const grammar = Prism.languages[config.prism];
+  const highlighted = grammar
+    ? Prism.highlight(source, grammar, config.prism)
+    : Prism.util.encode(source);
+  return (
+    <pre className={`syntax-code syntax-${config.color}`} aria-label={`Código ${config.label}`}>
+      <code dangerouslySetInnerHTML={{ __html: highlighted }} />
+    </pre>
+  );
+}
 
 function loadPyodide() {
   if (pyodidePromise) return pyodidePromise;
@@ -58,7 +147,9 @@ function OnlineClassroom() {
   const [output, setOutput] = useState('');
   const [running, setRunning] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
+  const [codeView, setCodeView] = useState('explain');
   const [lessonQuery, setLessonQuery] = useState('');
   const [completed, setCompleted] = useState(() => {
     try {
@@ -76,6 +167,7 @@ function OnlineClassroom() {
   const filteredLessons = track.lessons
     .map((item, index) => ({ ...item, index }))
     .filter((item) => item.title.toLocaleLowerCase('pt-BR').includes(lessonQuery.toLocaleLowerCase('pt-BR')));
+  const guide = getLessonGuide(lesson, source);
 
   useEffect(() => {
     const nextParams = new URLSearchParams(window.location.search);
@@ -88,6 +180,7 @@ function OnlineClassroom() {
     setError('');
     setOutput('');
     setSource('');
+    setCodeView('explain');
     setSidebarOpen(false);
     setNotes(localStorage.getItem(`course-note-${trackId}-${lessonIndex}`) || '');
     if (isHtml) return;
@@ -193,11 +286,20 @@ function OnlineClassroom() {
   }
 
   return (
-    <div className={`online-classroom ${presentationMode ? 'presentation-mode' : ''}`} ref={classroomRef}>
+    <div className={`online-classroom ${presentationMode ? 'presentation-mode' : ''} ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`} ref={classroomRef}>
       <header className="class-toolbar">
         <div className="class-toolbar-brand">
           <button type="button" className="toolbar-icon mobile-only" onClick={() => setSidebarOpen(true)} aria-label="Abrir lista de aulas">
             <Menu size={21} />
+          </button>
+          <button
+            type="button"
+            className="toolbar-icon desktop-only"
+            onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+            aria-label={sidebarCollapsed ? 'Mostrar barra lateral' : 'Ocultar barra lateral'}
+            title={sidebarCollapsed ? 'Mostrar barra lateral' : 'Ocultar barra lateral'}
+          >
+            {sidebarCollapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
           </button>
           <a href="index.html" className="toolbar-home" aria-label="Voltar ao portal"><Home size={20} /></a>
           <div>
@@ -276,23 +378,28 @@ function OnlineClassroom() {
 
         <section className="lesson-stage" aria-label="Conteúdo da aula">
           {isHtml ? (
-            <iframe
-              key={lesson.path}
-              src={lesson.path}
-              title={lesson.title}
-              sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
-            />
+            <div className="html-lesson">
+              <div className="html-lesson-guide">
+                <span className="lesson-guide-kicker">OBJETIVO DA AULA</span>
+                <strong>{lesson.title}</strong>
+                <p>Leia o material, mostre os exemplos na sequência e peça uma previsão antes de revelar cada resultado.</p>
+              </div>
+              <iframe
+                key={lesson.path}
+                src={lesson.path}
+                title={lesson.title}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
+              />
+            </div>
           ) : (
             <div className="code-classroom">
               <div className="code-intro">
                 <div>
-                  <span className="code-language"><Code2 size={16} /> {lesson.type.toUpperCase()}</span>
-                  <h2>Leia, edite e ensine pelo código</h2>
-                  <p>
-                    {canRunPython
-                      ? 'Este código roda diretamente no navegador. Você pode alterá-lo e executar novamente.'
-                      : 'O código e os comentários estão disponíveis online para explicar cada etapa. Compilar continua sendo opcional.'}
-                  </p>
+                  <span className={`code-language language-${languageConfig[lesson.type]?.color || 'slate'}`}>
+                    <Code2 size={16} /> {languageConfig[lesson.type]?.label || lesson.type.toUpperCase()}
+                  </span>
+                  <h2>{guide.summary}</h2>
+                  <p>{canRunPython ? 'Primeiro explique a lógica. Depois execute e compare a previsão com a saída.' : 'Primeiro explique o problema. Depois percorra o código em blocos e mostre onde cada responsabilidade acontece.'}</p>
                 </div>
                 {canRunPython && (
                   <button type="button" className="button button-primary" onClick={runPython} disabled={running || loading}>
@@ -307,14 +414,50 @@ function OnlineClassroom() {
                 <div className="lesson-loading"><LoaderCircle className="spin" size={26} /> Carregando material...</div>
               ) : (
                 <>
-                  <div className="code-editor-label"><span>{lesson.path.split('/').at(-1)}</span><span>Código editável</span></div>
-                  <textarea
-                    className="code-editor"
-                    value={source}
-                    onChange={(event) => setSource(event.target.value)}
-                    spellCheck="false"
-                    aria-label={`Código da aula ${lesson.title}`}
-                  />
+                  <div className="code-learning-grid">
+                    <aside className="lesson-guide-card">
+                      <div className="lesson-guide-heading">
+                        <BookOpen size={20} />
+                        <div><span>ROTEIRO DO PROFESSOR</span><strong>Explique em 3 etapas</strong></div>
+                      </div>
+                      <ol>
+                        <li><span>1</span><div><strong>Faça uma previsão</strong><p>Pergunte o que o programa deve receber e qual resultado deve produzir.</p></div></li>
+                        <li><span>2</span><div><strong>Percorra o código</strong><p>Mostre entrada, transformação e saída. Destaque os conceitos abaixo.</p></div></li>
+                        <li><span>3</span><div><strong>Valide e altere</strong><p>Execute ou simule a saída, mude um valor e compare novamente.</p></div></li>
+                      </ol>
+                      <div className="concept-chips">
+                        {guide.concepts.map((concept) => <span key={concept}>{concept}</span>)}
+                      </div>
+                      {guide.notes.length > 0 && (
+                        <div className="source-notes">
+                          <strong>Pontos do próprio material</strong>
+                          {guide.notes.map((note, index) => <p key={index}>{note}</p>)}
+                        </div>
+                      )}
+                      <div className="exercise-callout">
+                        <span>DESAFIO PARA A TURMA</span>
+                        <p>{guide.exercise}</p>
+                      </div>
+                    </aside>
+                    <div className="code-panel">
+                      <div className="code-panel-tabs" role="tablist" aria-label="Modo de visualização do código">
+                        <button type="button" role="tab" aria-selected={codeView === 'explain'} className={codeView === 'explain' ? 'active' : ''} onClick={() => setCodeView('explain')}>Explicado</button>
+                        <button type="button" role="tab" aria-selected={codeView === 'edit'} className={codeView === 'edit' ? 'active' : ''} onClick={() => setCodeView('edit')}>Editar código</button>
+                        <span>{lesson.path.split('/').at(-1)}</span>
+                      </div>
+                      {codeView === 'explain' ? (
+                        <SyntaxCode source={source} type={lesson.type} />
+                      ) : (
+                        <textarea
+                          className="code-editor"
+                          value={source}
+                          onChange={(event) => setSource(event.target.value)}
+                          spellCheck="false"
+                          aria-label={`Código da aula ${lesson.title}`}
+                        />
+                      )}
+                    </div>
+                  </div>
                   {(canRunPython || output) && (
                     <div className="code-output">
                       <div><Terminal size={17} /><strong>Saída</strong></div>

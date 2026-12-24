@@ -30,6 +30,9 @@ Abra `aula.html?trilha=java` (ou escolha qualquer card no portal). A sala virtua
 - codigo C/C++, Java e Arduino visivel e editavel;
 - execucao de Python diretamente no navegador;
 - modo apresentacao sem barras laterais, cabecalho ou controles da sala;
+- realce de sintaxe por linguagem para C, C++, Java, Python, Arduino, JavaScript, CSS e JSON;
+- roteiro do professor com objetivo, conceitos, trechos explicados e desafio;
+- modo de leitura e aba separada para edicao do codigo;
 - paginas, projetos e laboratorios Web executados em um visualizador integrado;
 - progresso e anotacoes salvos no navegador.
 
