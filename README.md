@@ -1,5 +1,39 @@
 ﻿<!-- Elaborado pelo Prof. Vagner Cordeiro -->
-# Curso de programacao em C e C++ (Windows)
+# Portal de aulas de programacao (Windows e web)
+
+## Executar o portal localmente
+
+O portal principal usa **React + Vite** e publica todo o acervo de aulas como site estatico:
+
+```powershell
+npm install
+npm run dev
+```
+
+Para validar a versao de producao:
+
+```powershell
+npm run build
+npm run preview
+```
+
+O build gera `dist/`, incluindo as paginas HTML e os arquivos de codigo das trilhas. A configuracao de Vercel esta em `vercel.json`. Para publicar, envie o repositorio ao GitHub e importe-o na Vercel; o comando de build e o diretorio de saida ja estao definidos.
+
+As aulas e laboratorios feitos em HTML funcionam diretamente pelo navegador. C, C++, Java, Arduino, ESP32 e VHDL precisam das ferramentas locais adequadas para compilar, simular ou enviar codigo a dispositivos.
+
+## Preparar uma aula automaticamente
+
+Abra `sala.html`, escolha a trilha e clique em **Baixar preparador desta aula**. Depois de confirmar o duplo clique no arquivo baixado, o Windows atualiza o curso em `Documentos\programacao\curso_programacao`, instala apenas as ferramentas exigidas pela escolha e abre ou executa a primeira atividade.
+
+Também e possivel executar o preparador diretamente no PowerShell sem escolher parametros; neste modo ele apresenta o menu:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\preparar_aula.ps1
+```
+
+Por seguranca, um site nao pode baixar e executar programas sem confirmacao do usuario. O preparador deve ser aberto pelo professor; todas as etapas e eventuais erros aparecem no terminal.
+
+## Sobre o acervo
 
 Aprenda C passo a passo, avance para conteudos intermediarios e aplicacoes praticas, depois pratique com sistemas embarcados, **Arduino** e **desenvolvimento web (HTML, CSS e JavaScript)**. O mesmo conteudo existe em **C** e em **C++**.
 
