@@ -26,10 +26,12 @@ import {
   Palette,
   Terminal,
   MonitorDown,
+  MonitorPlay,
   ShieldCheck,
   Zap,
 } from 'lucide-react';
 import './styles.css';
+import OnlineClassroom from './OnlineClassroom';
 
 const GITHUB_ZIP =
   'https://github.com/cordeirotelecom/aula_programacao/archive/refs/heads/main.zip';
@@ -48,7 +50,7 @@ const tracks = [
     href: 'java/comecar.html',
     icon: Code2,
     color: 'orange',
-    online: false,
+    online: true,
   },
   {
     id: 'python',
@@ -96,7 +98,7 @@ const tracks = [
     href: 'c/01_fundamentos/01_ola_mundo.c',
     icon: Terminal,
     color: 'blue',
-    online: false,
+    online: true,
   },
   {
     id: 'ux',
@@ -120,7 +122,7 @@ const tracks = [
     href: 'arduino/01_blink_led/01_blink_led.ino',
     icon: CircuitBoard,
     color: 'green',
-    online: false,
+    online: true,
   },
   {
     id: 'esp32',
@@ -132,7 +134,7 @@ const tracks = [
     href: 'esp32/01_conceitos/07_roteiro_passo_a_passo.html',
     icon: Cpu,
     color: 'green',
-    online: false,
+    online: true,
   },
   {
     id: 'dados',
@@ -180,7 +182,7 @@ const tracks = [
     href: 'integracao/03_passo_a_passo/01_passo_a_passo_completo.html',
     icon: Sparkles,
     color: 'pink',
-    online: false,
+    online: true,
   },
 ];
 
@@ -279,7 +281,7 @@ function App() {
           </a>
           <nav className={menuOpen ? 'nav-links is-open' : 'nav-links'} aria-label="Navegação principal">
             <a href="#trilhas" onClick={() => setMenuOpen(false)}>Aulas</a>
-            <a href="sala.html" onClick={() => setMenuOpen(false)}>Preparar aula</a>
+            <a href="aula.html?trilha=java" onClick={() => setMenuOpen(false)}>Sala virtual</a>
             <a href="mapa_curso.html" onClick={() => setMenuOpen(false)}>Mapa do curso</a>
             <a className="github-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
               <Github size={18} /> GitHub
@@ -309,11 +311,11 @@ function App() {
                 ambiente para qualquer computador.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="sala.html">
-                  Preparar aula de hoje <ArrowRight size={19} />
+                <a className="button button-primary" href="aula.html?trilha=java">
+                  Ensinar agora <Play size={19} />
                 </a>
-                <a className="button button-secondary" href={GITHUB_ZIP}>
-                  <Download size={19} /> Baixar curso completo
+                <a className="button button-secondary" href="aula.html?trilha=web">
+                  <MonitorPlay size={19} /> Abrir sala virtual
                 </a>
               </div>
               <div className="hero-facts" aria-label="Resumo do curso">
@@ -386,7 +388,7 @@ function App() {
                 onChange={(event) => setOnlineOnly(event.target.checked)}
               />
               <span className="toggle-control" />
-              Funciona no navegador
+              Ensinar no navegador
             </label>
           </div>
 
@@ -421,8 +423,8 @@ function App() {
                   <p>{track.description}</p>
                   <div className="track-footer">
                     <span><BookOpen size={16} /> {track.lessons} {track.lessons === 1 ? 'aula' : 'materiais'}</span>
-                    <a href={track.href} aria-label={`Abrir trilha ${track.title}`}>
-                      Abrir <ArrowRight size={17} />
+                    <a href={`aula.html?trilha=${track.id}`} aria-label={`Ensinar trilha ${track.title} online`}>
+                      Ensinar online <ArrowRight size={17} />
                     </a>
                   </div>
                 </article>
@@ -447,24 +449,25 @@ function App() {
         <section className="classroom-section" id="modo-sala">
           <div className="container classroom-grid">
             <div className="classroom-copy">
-              <p className="section-kicker">MODO SALA DE AULA</p>
-              <h2>Chegou, abriu, escolheu e começou.</h2>
+              <p className="section-kicker">SALA VIRTUAL</p>
+              <h2>Chegou, abriu, ensinou. Tudo pelo site.</h2>
               <p>
-                Para aulas web, abra diretamente pelo site. Para C, Java,
-                Python, Arduino e outras ferramentas locais, baixe o curso
-                uma vez e prepare o computador com o instalador.
+                Leia, projete, navegue pelos materiais e execute exemplos
+                compatíveis sem sair do portal. O download só aparece quando
+                você realmente quiser compilar, gravar uma placa ou trabalhar
+                sem internet.
               </p>
               <div className="steps">
-                <div className="step"><span>1</span><div><strong>Abra o portal</strong><p>Use o endereço do site ou abra este portal salvo nos favoritos.</p></div></div>
-                <div className="step"><span>2</span><div><strong>Escolha a trilha</strong><p>Acesse a aula, o exemplo e o exercício pelo mesmo card.</p></div></div>
-                <div className="step"><span>3</span><div><strong>Prepare apenas quando necessário</strong><p>A instalação local é exigida apenas pelas tecnologias que precisam de compilador ou placa.</p></div></div>
+                <div className="step"><span>1</span><div><strong>Escolha uma trilha</strong><p>Todos os materiais podem ser apresentados na sala virtual.</p></div></div>
+                <div className="step"><span>2</span><div><strong>Navegue e interaja</strong><p>Vá de aula em aula, marque o progresso e salve anotações no navegador.</p></div></div>
+                <div className="step"><span>3</span><div><strong>Execute o que for compatível</strong><p>Python e experiências Web rodam online; compiladores e hardware continuam opcionais.</p></div></div>
               </div>
             </div>
             <div className="download-panel">
               <span className="download-icon"><Download size={26} /></span>
-              <p className="section-kicker">LEVAR PARA O COMPUTADOR</p>
-              <h3>Baixe o curso completo</h3>
-              <p>Inclui todas as trilhas, códigos, aulas HTML e scripts de preparação.</p>
+              <p className="section-kicker">OPCIONAL · TRABALHAR OFFLINE</p>
+              <h3>Levar para o computador</h3>
+              <p>Use apenas se precisar compilar, gravar hardware ou dar aulas sem internet.</p>
               <a className="button button-primary full-width" href={GITHUB_ZIP}>
                 <Download size={19} /> Baixar arquivo ZIP
               </a>
@@ -487,11 +490,11 @@ function App() {
             <span><GraduationCap size={28} /></span>
             <div>
               <p className="section-kicker">MATERIAL DIDÁTICO</p>
-              <h2>O navegador ensina. O computador executa.</h2>
+              <h2>O site ensina. A instalação só complementa.</h2>
               <p>
-                A maior parte das explicações, laboratórios web e projetos visuais
-                funciona online. Compilação de C/C++ e Java, envio para Arduino/ESP32
-                e simulação VHDL continuam usando as ferramentas adequadas no computador.
+                As aulas, códigos, laboratórios visuais e exercícios ficam disponíveis
+                dentro da sala online. Compilação de C/C++ e Java, envio para
+                Arduino/ESP32 e simulação VHDL podem continuar usando ferramentas locais.
               </p>
             </div>
             <a className="button button-secondary" href="LEIA-ME.html">
@@ -506,7 +509,7 @@ function App() {
             <h2>Pronto para abrir a primeira aula?</h2>
             <p>Uma apresentação guiada, exemplos e atividades já organizados.</p>
           </div>
-          <a className="button button-light" href="java/comecar.html">
+          <a className="button button-light" href="aula.html?trilha=java">
             Começar aula de Java <ArrowRight size={19} />
           </a>
         </section>
@@ -695,6 +698,10 @@ function ClassroomPage() {
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {document.body.dataset.page === 'sala' ? <ClassroomPage /> : <App />}
+    {document.body.dataset.page === 'aula'
+      ? <OnlineClassroom />
+      : document.body.dataset.page === 'sala'
+        ? <ClassroomPage />
+        : <App />}
   </React.StrictMode>,
 );

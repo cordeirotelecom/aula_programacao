@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         portal: 'index.html',
         sala: 'sala.html',
+        aula: 'aula.html',
       },
     },
   },

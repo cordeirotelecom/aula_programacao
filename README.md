@@ -21,6 +21,19 @@ O build gera `dist/`, incluindo as paginas HTML e os arquivos de codigo das tril
 
 As aulas e laboratorios feitos em HTML funcionam diretamente pelo navegador. C, C++, Java, Arduino, ESP32 e VHDL precisam das ferramentas locais adequadas para compilar, simular ou enviar codigo a dispositivos.
 
+## Ensinar e estudar sem baixar
+
+Abra `aula.html?trilha=java` (ou escolha qualquer card no portal). A sala virtual mostra 170 materiais das 12 trilhas dentro do proprio site, com:
+
+- navegacao sequencial entre aulas;
+- modo de apresentacao em tela cheia;
+- codigo C/C++, Java e Arduino visivel e editavel;
+- execucao de Python diretamente no navegador;
+- paginas, projetos e laboratorios Web executados em um visualizador integrado;
+- progresso e anotacoes salvos no navegador.
+
+O download e o preparador sao opcionais. Eles continuam disponiveis somente para quem quiser compilar, enviar codigo a placas ou trabalhar sem internet.
+
 ## Preparar uma aula automaticamente
 
 Abra `sala.html`, escolha a trilha e clique em **Baixar preparador desta aula**. Depois de confirmar o duplo clique no arquivo baixado, o Windows atualiza o curso em `Documentos\programacao\curso_programacao`, instala apenas as ferramentas exigidas pela escolha e abre ou executa a primeira atividade.
